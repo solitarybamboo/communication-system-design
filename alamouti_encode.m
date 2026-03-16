@@ -1,5 +1,4 @@
 function [tx1, tx2] = alamouti_encode(sym)
-% 输入 sym 为列向量，长度为偶数
 
 sym = sym(:);
 n = length(sym);

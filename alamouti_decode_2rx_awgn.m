@@ -3,6 +3,7 @@ function sym_hat = alamouti_decode_2rx_awgn(r1, r2)
 r1 = r1(:);
 r2 = r2(:);
 n = length(r1);
+
 sym_hat = zeros(n, 1);
 
 for k = 1:2:n

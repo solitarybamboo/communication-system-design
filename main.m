@@ -1,39 +1,35 @@
 clc; clear; close all;
 
 % 参数
-Nfft = 64;              % OFDM 子载波数
-cpLen = 16;             % 循环前缀长度
-numOFDM = 500;          % OFDM 符号数
-snr_dB = 0:2:20;        % 信噪比范围
+Nfft = 64;                  % 子载波数
+cpLen = 16;                 % 循环前缀长度
+numOFDM = 5000;              % OFDM符号数
+snr_dB = -4:2:12;            % SNR范围
 
-% 每个 OFDM 符号的比特数（BPSK）
-bitsPerOFDM = Nfft;
-totalBits = numOFDM * bitsPerOFDM;
+% 原始信息比特数
+infoBits = Nfft * numOFDM / 2;  
+% 这里 /2 是因为卷积码 1/2 编码后比特翻倍，方便后面凑长度
 
-ber_siso = zeros(size(snr_dB));
-ber_simo = zeros(size(snr_dB));
-ber_miso = zeros(size(snr_dB));
-ber_mimo = zeros(size(snr_dB));
+ber_uncoded = zeros(size(snr_dB));
+ber_coded = zeros(size(snr_dB));
 
 for i = 1:length(snr_dB)
     snr = snr_dB(i);
 
-    ber_siso(i) = sim_siso_ofdm(totalBits, Nfft, cpLen, snr);
-    ber_simo(i) = sim_simo_ofdm(totalBits, Nfft, cpLen, snr);
-    ber_miso(i) = sim_miso_alamouti_ofdm(totalBits, Nfft, cpLen, snr);
-    ber_mimo(i) = sim_mimo_alamouti_ofdm(totalBits, Nfft, cpLen, snr);
+    ber_uncoded(i) = sim_mimo_alamouti_ofdm(infoBits*2, Nfft, cpLen, snr);
+    ber_coded(i)   = sim_mimo_alamouti_ofdm_coded(infoBits, Nfft, cpLen, snr);
 
     fprintf('SNR = %2d dB finished\n', snr);
 end
 
-% 画图
+disp(ber_uncoded)
+disp(ber_coded)
+
 figure;
-semilogy(snr_dB, ber_siso, '-o', 'LineWidth', 1.5); hold on;
-semilogy(snr_dB, ber_simo, '-s', 'LineWidth', 1.5);
-semilogy(snr_dB, ber_miso, '-^', 'LineWidth', 1.5);
-semilogy(snr_dB, ber_mimo, '-d', 'LineWidth', 1.5);
+semilogy(snr_dB, ber_uncoded, '-o', 'LineWidth', 1.5); hold on;
+semilogy(snr_dB, ber_coded, '-s', 'LineWidth', 1.5);
 grid on;
 xlabel('SNR (dB)');
 ylabel('BER');
-legend('SISO-OFDM', 'SIMO-OFDM', 'MISO-OFDM Alamouti', 'MIMO-OFDM Alamouti');
-title('BER Performance Comparison');
+legend('Uncoded 2x2 Alamouti OFDM', 'Coded 2x2 Alamouti OFDM');
+title('BER Comparison');

@@ -1,10 +1,10 @@
 function ber = sim_mimo_alamouti_ofdm_coded(infoBitsLen, Nfft, cpLen, snr_dB)
 
-% 卷积码网格
 trellis = poly2trellis(7, [133 171]);
-tblen = 5 * 7;   % 回溯长度
+tblen = 35;          % 回溯长度
+nsoft = 3;           % 软判决量化位数，3位即0~7
 
-% 生成原始比特
+% 原始比特
 bits = randi([0 1], infoBitsLen, 1);
 
 % 卷积编码
@@ -13,13 +13,13 @@ coded_bits = convenc(bits, trellis);
 % BPSK调制
 sym = bpsk_mod(coded_bits);
 
-% Alamouti要求符号数为偶数
+% Alamouti要求偶数长度
 if mod(length(sym), 2) ~= 0
     sym = [sym; 1];
     coded_bits = [coded_bits; 1];
 end
 
-% OFDM要求能整除Nfft
+% OFDM要求整除Nfft
 pad_num = mod(Nfft - mod(length(sym), Nfft), Nfft);
 if pad_num > 0
     sym = [sym; ones(pad_num,1)];
@@ -54,14 +54,14 @@ r2 = freq_rx2(:);
 % Alamouti解码
 sym_hat = alamouti_decode_2rx_awgn(r1, r2);
 
-% BPSK硬判决
-coded_bits_hat = bpsk_demod(sym_hat);
+% 去掉补零前对应长度
+sym_hat = sym_hat(1:length(coded_bits));
 
-% 去掉补零部分
-coded_bits_hat = coded_bits_hat(1:length(coded_bits));
+% 软判决量化
+soft_bits = soft_metric_quantize(real(sym_hat), nsoft);
 
-% Viterbi译码
-bits_hat = vitdec(coded_bits_hat, trellis, tblen, 'trunc', 'hard');
+% Viterbi软判决译码
+bits_hat = vitdec(soft_bits, trellis, tblen, 'trunc', 'soft', nsoft);
 
 % 截取原始长度
 bits_hat = bits_hat(1:length(bits));

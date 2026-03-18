@@ -673,6 +673,111 @@ ber = sim_mimo_alamouti_ofdm_coded(5000, 64, 16, 6);
 
 ---
 
+### sim_mimo_rayleigh_perfect_csi
+
+**功能**: 2×2 MIMO Alamouti-OFDM 瑞利信道仿真（完美CSI）
+
+**语法**:
+```matlab
+[ber, H, sym_hat] = sim_mimo_rayleigh_perfect_csi(totalBits, Nfft, cpLen, snr_dB)
+```
+
+**输入**:
+- `totalBits` - 仿真的总比特数
+- `Nfft` - FFT点数
+- `cpLen` - 循环前缀长度
+- `snr_dB` - 信噪比 (dB)
+
+**输出**:
+- `ber` - 误比特率
+- `H` - 信道矩阵（可选）
+- `sym_hat` - 解码符号（可选）
+
+**示例**:
+```matlab
+ber = sim_mimo_rayleigh_perfect_csi(10000, 64, 16, 10);
+```
+
+---
+
+### sim_mimo_rayleigh_with_estimation
+
+**功能**: 2×2 MIMO Alamouti-OFDM 瑞利信道仿真（含信道估计）
+
+**语法**:
+```matlab
+[ber, H_true, H_est] = sim_mimo_rayleigh_with_estimation(totalBits, Nfft, cpLen, snr_dB, est_method)
+```
+
+**输入**:
+- `totalBits` - 仿真的总比特数
+- `Nfft` - FFT点数
+- `cpLen` - 循环前缀长度
+- `snr_dB` - 信噪比 (dB)
+- `est_method` - 估计方法（`'LS'` 或 `'MMSE'`）
+
+**输出**:
+- `ber` - 误比特率
+- `H_true` - 真实信道（可选）
+- `H_est` - 估计信道（可选）
+
+**示例**:
+```matlab
+ber = sim_mimo_rayleigh_with_estimation(10000, 64, 16, 10, 'MMSE');
+```
+
+---
+
+### sim_coded_fixed_quantize
+
+**功能**: 卷积编码 MIMO-OFDM 系统仿真（固定范围软判决量化）
+
+**语法**:
+```matlab
+ber = sim_coded_fixed_quantize(infoBitsLen, Nfft, cpLen, snr_dB)
+```
+
+**输入**:
+- `infoBitsLen` - 信息比特数（编码前）
+- `Nfft` - FFT点数
+- `cpLen` - 循环前缀长度
+- `snr_dB` - 信噪比 (dB)
+
+**输出**:
+- `ber` - 误比特率
+
+**示例**:
+```matlab
+ber = sim_coded_fixed_quantize(5000, 64, 16, 6);
+```
+
+---
+
+### sim_coded_adaptive_quantize
+
+**功能**: 卷积编码 MIMO-OFDM 系统仿真（自适应软判决量化）
+
+**语法**:
+```matlab
+ber = sim_coded_adaptive_quantize(infoBitsLen, Nfft, cpLen, snr_dB)
+```
+
+**输入**:
+- `infoBitsLen` - 信息比特数（编码前）
+- `Nfft` - FFT点数
+- `cpLen` - 循环前缀长度
+- `snr_dB` - 信噪比 (dB)
+
+**输出**:
+- `ber` - 误比特率
+
+**示例**:
+```matlab
+ber = sim_coded_adaptive_quantize(5000, 64, 16, 6);
+```
+
+---
+
 ## 使用技巧
 
 ### 1. 查看函数帮助

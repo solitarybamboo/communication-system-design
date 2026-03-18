@@ -43,9 +43,21 @@ r2 = freq_rx2(:);
 sym_hat = alamouti_decode_2rx_awgn(r1, r2);
 
 coded_bits_hat = bpsk_demod(sym_hat);
+if length(coded_bits_hat) < length(coded_bits)
+    warning('sim_mimo_alamouti_ofdm_coded_hard:LengthMismatch', ...
+        'coded_bits_hat shorter than coded_bits (%d < %d), truncating to match.', ...
+        length(coded_bits_hat), length(coded_bits));
+    coded_bits = coded_bits(1:length(coded_bits_hat));
+end
 coded_bits_hat = coded_bits_hat(1:length(coded_bits));
 
 bits_hat = vitdec(coded_bits_hat, trellis, tblen, 'trunc', 'hard');
+if length(bits_hat) < length(bits)
+    warning('sim_mimo_alamouti_ofdm_coded_hard:BitLengthMismatch', ...
+        'bits_hat shorter than bits (%d < %d), truncating to match.', ...
+        length(bits_hat), length(bits));
+    bits = bits(1:length(bits_hat));
+end
 bits_hat = bits_hat(1:length(bits));
 
 ber = sum(bits ~= bits_hat) / length(bits);

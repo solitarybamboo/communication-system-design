@@ -46,6 +46,12 @@ r2 = freq_rx2(:);
 sym_hat = alamouti_decode_2rx_awgn(r1, r2);
 
 bits_hat = bpsk_demod(sym_hat);
+if length(bits_hat) < originalBits
+    warning('sim_mimo_alamouti_ofdm:BitLengthMismatch', ...
+        'bits_hat shorter than originalBits (%d < %d), truncating to match.', ...
+        length(bits_hat), originalBits);
+    originalBits = length(bits_hat);
+end
 bits_hat = bits_hat(1:originalBits);
 
 ber = sum(bits(1:originalBits) ~= bits_hat) / originalBits;

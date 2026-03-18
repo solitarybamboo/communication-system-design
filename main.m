@@ -1,45 +1,25 @@
+%% 通信系统设计仿真平台 v2.0 - 主入口
+% 运行本脚本将手动按键确认后启动全部仿真项目
+%
+% 包含:
+%   1) 天线配置对比仿真
+%   2) v2.0 功能展示仿真
+%   3) 原main BER对比仿真
+%1
+
 clc; clear; close all;
+init;
 
-Nfft = 64;
-cpLen = 16;
-numOFDM = 5000;
-snr_dB = -2:2:12;
+fprintf('\n');
+fprintf('正在通过 main.m 启动全部仿真项目...\n');
+fprintf('模式: 手动确认（每段演示前后按键继续）\n');
+fprintf('\n');
 
-infoBits = Nfft * numOFDM / 2;
+scriptDir = fileparts(mfilename('fullpath'));
+runAllPath = fullfile(scriptDir, 'run_all_demos.m');
 
-ber_uncoded = zeros(size(snr_dB));
-ber_coded_hard = zeros(size(snr_dB));
-ber_coded_soft = zeros(size(snr_dB));
-
-for i = 1:length(snr_dB)
-    snr = snr_dB(i);
-
-    ber_uncoded(i)    = sim_mimo_alamouti_ofdm(infoBits*2, Nfft, cpLen, snr);
-    ber_coded_hard(i) = sim_mimo_alamouti_ofdm_coded_hard(infoBits, Nfft, cpLen, snr);
-    ber_coded_soft(i) = sim_mimo_alamouti_ofdm_coded(infoBits, Nfft, cpLen, snr);
-
-    fprintf('SNR=%2d dB, uncoded=%g, hard=%g, soft=%g\n', ...
-        snr, ber_uncoded(i), ber_coded_hard(i), ber_coded_soft(i));
+if ~isfile(runAllPath)
+	error('main:MissingRunAllDemos', '未找到 run_all_demos.m: %s', runAllPath);
 end
 
-% 仅为避免0在对数图中不显示
-ber_uncoded_plot = ber_uncoded;
-ber_coded_hard_plot = ber_coded_hard;
-ber_coded_soft_plot = ber_coded_soft;
-
-ber_uncoded_plot(ber_uncoded_plot==0) = 1e-6;
-ber_coded_hard_plot(ber_coded_hard_plot==0) = 1e-6;
-ber_coded_soft_plot(ber_coded_soft_plot==0) = 1e-6;
-
-figure;
-semilogy(snr_dB, ber_uncoded_plot, '-o', 'LineWidth', 1.5); hold on;
-semilogy(snr_dB, ber_coded_hard_plot, '-s', 'LineWidth', 1.5);
-semilogy(snr_dB, ber_coded_soft_plot, '-^', 'LineWidth', 1.5);
-grid on;
-xlabel('SNR (dB)');
-ylabel('BER');
-legend('Uncoded 2x2 Alamouti OFDM', ...
-       'Coded-Hard 2x2 Alamouti OFDM', ...
-       'Coded-Soft 2x2 Alamouti OFDM');
-title('BER Comparison');
-ylim([1e-6 1e-1]);
+run(runAllPath);

@@ -55,6 +55,12 @@ r2 = freq_rx2(:);
 sym_hat = alamouti_decode_2rx_awgn(r1, r2);
 
 % 去掉补零前对应长度
+if length(sym_hat) < length(coded_bits)
+    warning('sim_mimo_alamouti_ofdm_coded:LengthMismatch', ...
+        'sym_hat shorter than coded_bits (%d < %d), truncating to match.', ...
+        length(sym_hat), length(coded_bits));
+    coded_bits = coded_bits(1:length(sym_hat));
+end
 sym_hat = sym_hat(1:length(coded_bits));
 
 % 软判决量化
@@ -64,6 +70,12 @@ soft_bits = soft_metric_quantize(real(sym_hat), nsoft);
 bits_hat = vitdec(soft_bits, trellis, tblen, 'trunc', 'soft', nsoft);
 
 % 截取原始长度
+if length(bits_hat) < length(bits)
+    warning('sim_mimo_alamouti_ofdm_coded:BitLengthMismatch', ...
+        'bits_hat shorter than bits (%d < %d), truncating to match.', ...
+        length(bits_hat), length(bits));
+    bits = bits(1:length(bits_hat));
+end
 bits_hat = bits_hat(1:length(bits));
 
 % BER

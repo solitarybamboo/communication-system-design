@@ -2,7 +2,7 @@
 
 [![MATLAB](https://img.shields.io/badge/MATLAB-R2018b+-blue.svg)](https://www.mathworks.com/products/matlab.html)
 [![License](https://img.shields.io/badge/License-Academic-green.svg)]()
-[![Version](https://img.shields.io/badge/Version-2.0-orange.svg)]()
+[![Version](https://img.shields.io/badge/Version-2.1-orange.svg)]()
 
 一个功能完整的MIMO-OFDM通信系统仿真平台，支持Alamouti空时编码、卷积编码、Viterbi译码等多种技术。
 
@@ -128,15 +128,26 @@ communication-system-design/
 │   ├── sim_mimo_alamouti_ofdm.m           # MIMO仿真(无编码)
 │   ├── sim_mimo_alamouti_ofdm_coded_hard.m # 硬判决编码
 │   ├── sim_mimo_alamouti_ofdm_coded.m     # 软判决编码
+│   ├── sim_mimo_rayleigh_perfect_csi.m    # 瑞利信道(完美CSI)
+│   ├── sim_mimo_rayleigh_with_estimation.m # 瑞利信道(估计CSI)
+│   ├── sim_coded_fixed_quantize.m         # 固定量化编码仿真
+│   ├── sim_coded_adaptive_quantize.m      # 自适应量化编码仿真
 │   └── README.md             # 仿真说明
+├── demos/                     # 演示脚本与结果
+│   ├── compare_antenna_configs.m          # 天线配置性能对比
+│   ├── showcase_v2_features.m             # v2.1特性演示
+│   ├── legacy_main_simulation.m           # 旧版主仿真流程
+│   └── results/               # 演示输出图像
 ├── docs/                      # 文档目录
 │   ├── API_REFERENCE.md       # API详细文档
-│   ├── IMPROVEMENT_REPORT.md  # 改进说明书
-│   └── 项目分析与改进计划.md    # 改进计划书
-├── results/                   # 仿真结果目录
-│   └── *.jpg                  # BER曲线图片
+│   ├── DIRECTORY_STRUCTURE.md # 目录结构说明
+│   ├── STRUCTURE_OPTIMIZATION_REPORT.md # 结构优化报告
+│   ├── 2.0更新计划.md         # v2.0规划文档
+│   ├── 2.0更新日志.md         # v2.0更新记录
+│   └── 2.1更新日志.md         # v2.1更新记录
 ├── main.m                     # 主程序
 ├── init.m                     # 初始化脚本
+├── run_all_demos.m            # 一键运行全部演示
 ├── startup.m                  # 启动脚本（可选）
 └── README.md                  # 本文件
 ```
@@ -287,7 +298,9 @@ symbols_hat = alamouti_decode_2rx_rayleigh(rx(1,:)', rx(2,:)', ...
 ## 📚 文档
 
 - **[API参考文档](docs/API_REFERENCE.md)**: 所有函数的详细说明
-- **[项目改进计划](docs/项目分析与改进计划.md)**: 系统架构和改进历程
+- **[目录结构说明](docs/DIRECTORY_STRUCTURE.md)**: 当前目录与职责划分
+- **[结构优化报告](docs/STRUCTURE_OPTIMIZATION_REPORT.md)**: 结构优化过程与结论
+- **[v2.1更新日志](docs/2.1更新日志.md)**: v2.1新增功能与改进细节
 - **内置帮助**: 在MATLAB中使用 `help 函数名` 查看文档
   ```matlab
   help alamouti_encode
@@ -295,6 +308,12 @@ symbols_hat = alamouti_decode_2rx_rayleigh(rx(1,:)', rx(2,:)', ...
   ```
 
 ## 📝 版本历史
+
+### v2.1 (2026-03-18) - 结构优化版本
+- ✅ 将演示中复用的辅助仿真函数统一迁移至 `simulation/`
+- ✅ 新增 4 个瑞利/量化相关系统仿真函数
+- ✅ 演示脚本与核心仿真进一步解耦，目录职责更清晰
+- ✅ 文档与目录结构同步更新
 
 ### v2.0 (2026-03-18) - 重大改进版本
 - ✅ 向量化所有核心算法（3-5倍性能提升）
@@ -326,7 +345,7 @@ symbols_hat = alamouti_decode_2rx_rayleigh(rx(1,:)', rx(2,:)', ...
 
 ## 👥 贡献者
 
-- 项目改进团队 - v2.0重构和优化
+- 项目改进团队 - v2.0/v2.1重构和优化
 - 原始实现团队 - v1.x初始实现
 
 ## 📄 许可证
@@ -338,10 +357,10 @@ symbols_hat = alamouti_decode_2rx_rayleigh(rx(1,:)', rx(2,:)', ...
 如有问题或建议，请：
 - 查看 [API文档](docs/API_REFERENCE.md)
 - 阅读函数内置帮助: `help 函数名`
-- 查看 [改进计划书](docs/项目分析与改进计划.md)
+- 查看 [v2.1更新日志](docs/2.1更新日志.md)
 
 ---
 
 **最后更新**: 2026-03-18
-**版本**: 2.0
+**版本**: 2.1
 **MATLAB版本**: R2018b+

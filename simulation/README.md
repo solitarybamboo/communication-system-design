@@ -12,6 +12,10 @@
 | `sim_mimo_alamouti_ofdm.m` | 2×2 MIMO | BPSK | 无 | Alamouti | 满分集4阶 |
 | `sim_mimo_alamouti_ofdm_coded_hard.m` | 2×2 MIMO | BPSK | 卷积(1/2) | Alamouti | 硬判决Viterbi |
 | `sim_mimo_alamouti_ofdm_coded.m` | 2×2 MIMO | BPSK | 卷积(1/2) | Alamouti | 软判决Viterbi |
+| `sim_mimo_rayleigh_perfect_csi.m` | 2×2 MIMO | BPSK | 无 | Alamouti | 瑞利信道+完美CSI |
+| `sim_mimo_rayleigh_with_estimation.m` | 2×2 MIMO | BPSK | 无 | Alamouti | 瑞利信道+LS/MMSE估计 |
+| `sim_coded_fixed_quantize.m` | 2×2 MIMO | BPSK | 卷积(1/2) | Alamouti | 固定范围软判决量化 |
+| `sim_coded_adaptive_quantize.m` | 2×2 MIMO | BPSK | 卷积(1/2) | Alamouti | 自适应软判决量化 |
 
 ## 🔄 系统处理流程
 
@@ -129,8 +133,8 @@ graph LR
 ### BER曲线仿真
 
 ```matlab
-% 天线配置对比仿真
-run('compare_antenna_configs.m');
+% 天线配置对比仿真（位于 demos/）
+run('../demos/compare_antenna_configs.m');
 
 % 或手动实现
 snr_range = 0:2:20;

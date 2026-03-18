@@ -1,5 +1,8 @@
 function ber = sim_miso_alamouti_ofdm(totalBits, Nfft, cpLen, snr_dB)
 
+% 保存原始比特数（用于最终BER计算）
+originalBits = totalBits;
+
 % 保证符号数为偶数
 if mod(totalBits, 2) ~= 0
     totalBits = totalBits + 1;
@@ -7,6 +10,17 @@ end
 
 bits = randi([0 1], totalBits, 1);
 sym = bpsk_mod(bits);
+
+% Alamouti要求偶数长度
+if mod(length(sym), 2) ~= 0
+    sym = [sym; 1];
+end
+
+% OFDM要求符号数能被Nfft整除
+pad_num = mod(Nfft - mod(length(sym), Nfft), Nfft);
+if pad_num > 0
+    sym = [sym; ones(pad_num, 1)];
+end
 
 % Alamouti 编码
 [s1_tx, s2_tx] = alamouti_encode(sym);
@@ -32,8 +46,8 @@ r = freq_rx(:);
 sym_hat = alamouti_decode_awgn(r);
 
 bits_hat = bpsk_demod(sym_hat);
-bits_hat = bits_hat(1:length(bits));
+bits_hat = bits_hat(1:originalBits);
 
-ber = sum(bits ~= bits_hat) / length(bits);
+ber = sum(bits(1:originalBits) ~= bits_hat) / originalBits;
 
 end

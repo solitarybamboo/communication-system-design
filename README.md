@@ -2,7 +2,7 @@
 
 [![MATLAB](https://img.shields.io/badge/MATLAB-R2018b+-blue.svg)](https://www.mathworks.com/products/matlab.html)
 [![License](https://img.shields.io/badge/License-Academic-green.svg)]()
-[![Version](https://img.shields.io/badge/Version-2.1-orange.svg)]()
+[![Version](https://img.shields.io/badge/Version-2.3-orange.svg)]()
 
 一个功能完整的MIMO-OFDM通信系统仿真平台，支持Alamouti空时编码、卷积编码、Viterbi译码等多种技术。
 
@@ -300,6 +300,8 @@ symbols_hat = alamouti_decode_2rx_rayleigh(rx(1,:)', rx(2,:)', ...
 - **[API参考文档](docs/API_REFERENCE.md)**: 所有函数的详细说明
 - **[目录结构说明](docs/DIRECTORY_STRUCTURE.md)**: 当前目录与职责划分
 - **[结构优化报告](docs/STRUCTURE_OPTIMIZATION_REPORT.md)**: 结构优化过程与结论
+- **[v2.3更新日志](docs/2.3更新日志.md)**: 本次源码变更对应的稳定性与一致性更新
+- **[v2.2更新日志](docs/2.2更新日志.md)**: v2.2演示结构与仿真质量改进
 - **[v2.1更新日志](docs/2.1更新日志.md)**: v2.1新增功能与改进细节
 - **内置帮助**: 在MATLAB中使用 `help 函数名` 查看文档
   ```matlab
@@ -308,6 +310,12 @@ symbols_hat = alamouti_decode_2rx_rayleigh(rx(1,:)', rx(2,:)', ...
   ```
 
 ## 📝 版本历史
+
+### v2.3 (2026-03-19) - 稳定性与一致性增强版本
+- ✅ 重构并统一多个MIMO-OFDM仿真函数的Alamouti-OFDM收发处理链路
+- ✅ 增强瑞利与编码场景中的长度保护、分母保护和异常回退逻辑
+- ✅ `showcase_v2_features.m` 引入稳健统计（Monte Carlo增强、异常重试、误差棒）
+- ✅ 新增 `docs/2.3更新日志.md` 与 `docs/精简改进方案_v2.3.md`
 
 ### v2.1 (2026-03-18) - 结构优化版本
 - ✅ 将演示中复用的辅助仿真函数统一迁移至 `simulation/`
@@ -345,7 +353,7 @@ symbols_hat = alamouti_decode_2rx_rayleigh(rx(1,:)', rx(2,:)', ...
 
 ## 👥 贡献者
 
-- 项目改进团队 - v2.0/v2.1重构和优化
+- 项目改进团队 - v2.0/v2.1/v2.2/v2.3重构和优化
 - 原始实现团队 - v1.x初始实现
 
 ## 📄 许可证
@@ -357,10 +365,10 @@ symbols_hat = alamouti_decode_2rx_rayleigh(rx(1,:)', rx(2,:)', ...
 如有问题或建议，请：
 - 查看 [API文档](docs/API_REFERENCE.md)
 - 阅读函数内置帮助: `help 函数名`
-- 查看 [v2.1更新日志](docs/2.1更新日志.md)
+- 查看 [v2.3更新日志](docs/2.3更新日志.md)
 
 ---
 
-**最后更新**: 2026-03-18
-**版本**: 2.1
+**最后更新**: 2026-03-19
+**版本**: 2.3
 **MATLAB版本**: R2018b+

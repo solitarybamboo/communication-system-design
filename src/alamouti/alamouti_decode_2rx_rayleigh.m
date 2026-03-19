@@ -92,13 +92,16 @@ for k = 1:2:n
     % [r2(k+1)*]    [h22* -h21*]      [n2(k+1)*]
 
     % 最大比合并
+    denom = abs(h11_k)^2 + abs(h12_k)^2 + abs(h21_k)^2 + abs(h22_k)^2;
+    if denom < eps
+        denom = eps;
+    end
+
     s1_hat = (conj(h11_k) * r1_k + h12_k * conj(r1_kp1) + ...
-              conj(h21_k) * r2_k + h22_k * conj(r2_kp1)) / ...
-             (abs(h11_k)^2 + abs(h12_k)^2 + abs(h21_k)^2 + abs(h22_k)^2);
+              conj(h21_k) * r2_k + h22_k * conj(r2_kp1)) / denom;
 
     s2_hat = (conj(h12_k) * r1_k - h11_k * conj(r1_kp1) + ...
-              conj(h22_k) * r2_k - h21_k * conj(r2_kp1)) / ...
-             (abs(h11_k)^2 + abs(h12_k)^2 + abs(h21_k)^2 + abs(h22_k)^2);
+              conj(h22_k) * r2_k - h21_k * conj(r2_kp1)) / denom;
 
     sym_hat(k) = s1_hat;
     sym_hat(k+1) = s2_hat;

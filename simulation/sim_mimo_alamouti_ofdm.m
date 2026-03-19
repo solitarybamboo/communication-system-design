@@ -1,8 +1,11 @@
 function ber = sim_mimo_alamouti_ofdm(totalBits, Nfft, cpLen, snr_dB)
+%SIM_MIMO_ALAMOUTI_OFDM 2x2 MIMO Alamouti OFDM over AWGN channel.
+%
+% Notes:
+%   - Alamouti coding is applied across OFDM symbols (time slots) per subcarrier.
+%   - Flat AWGN model with unit channel gains for all links.
 
-% 保存原始比特数（用于最终BER计算）
 originalBits = totalBits;
-
 if mod(totalBits, 2) ~= 0
     totalBits = totalBits + 1;
 end
@@ -10,50 +13,68 @@ end
 bits = randi([0 1], totalBits, 1);
 sym = bpsk_mod(bits);
 
-% Alamouti要求偶数长度
-if mod(length(sym), 2) ~= 0
-    sym = [sym; 1];
-end
-
-% OFDM要求符号数能被Nfft整除
-pad_num = mod(Nfft - mod(length(sym), Nfft), Nfft);
+% Pad to OFDM grid
+pad_num = mod(Nfft - mod(numel(sym), Nfft), Nfft);
 if pad_num > 0
     sym = [sym; ones(pad_num, 1)];
 end
+S = reshape(sym, Nfft, []);
 
-[s1_tx, s2_tx] = alamouti_encode(sym);
+% Need even number of OFDM symbols for Alamouti time pairing
+if mod(size(S, 2), 2) ~= 0
+    S = [S, ones(Nfft, 1)];
+end
 
-% 两根发射天线各占一半功率
-s1_tx = s1_tx / sqrt(2);
-s2_tx = s2_tx / sqrt(2);
+num_ofdm_symbols = size(S, 2);
+X1 = zeros(size(S));
+X2 = zeros(size(S));
+for m = 1:2:num_ofdm_symbols
+    s1 = S(:, m);
+    s2 = S(:, m+1);
+    X1(:, m) = s1;
+    X2(:, m) = s2;
+    X1(:, m+1) = -conj(s2);
+    X2(:, m+1) = conj(s1);
+end
 
-freq1 = reshape(s1_tx, Nfft, []);
-freq2 = reshape(s2_tx, Nfft, []);
+% Per-antenna power normalization
+X1 = X1 / sqrt(2);
+X2 = X2 / sqrt(2);
 
-tx1 = ofdm_tx(freq1, Nfft, cpLen);
-tx2 = ofdm_tx(freq2, Nfft, cpLen);
+tx1 = ofdm_tx(X1, Nfft, cpLen);
+tx2 = ofdm_tx(X2, Nfft, cpLen);
 
-% 两个接收天线
+% AWGN channel with unit gains on all links
 rx1 = awgn(tx1 + tx2, snr_dB, 'measured');
 rx2 = awgn(tx1 + tx2, snr_dB, 'measured');
 
-freq_rx1 = ofdm_rx(rx1, Nfft, cpLen);
-freq_rx2 = ofdm_rx(rx2, Nfft, cpLen);
+Y1 = ofdm_rx(rx1, Nfft, cpLen);
+Y2 = ofdm_rx(rx2, Nfft, cpLen);
 
-r1 = freq_rx1(:);
-r2 = freq_rx2(:);
+S_hat = zeros(size(S));
+denom = 4; % |h11|^2 + |h12|^2 + |h21|^2 + |h22|^2, with h_ij = 1
+for m = 1:2:num_ofdm_symbols
+    y11 = Y1(:, m);
+    y12 = Y1(:, m+1);
+    y21 = Y2(:, m);
+    y22 = Y2(:, m+1);
 
-sym_hat = alamouti_decode_2rx_awgn(r1, r2);
-
-bits_hat = bpsk_demod(sym_hat);
-if length(bits_hat) < originalBits
-    warning('sim_mimo_alamouti_ofdm:BitLengthMismatch', ...
-        'bits_hat shorter than originalBits (%d < %d), truncating to match.', ...
-        length(bits_hat), originalBits);
-    originalBits = length(bits_hat);
+    S_hat(:, m) = (y11 + conj(y12) + y21 + conj(y22)) / denom;
+    S_hat(:, m+1) = (y11 - conj(y12) + y21 - conj(y22)) / denom;
 end
-bits_hat = bits_hat(1:originalBits);
 
-ber = sum(bits(1:originalBits) ~= bits_hat) / originalBits;
+bits_hat = bpsk_demod(S_hat(:));
+effectiveBits = min(originalBits, numel(bits_hat));
+if effectiveBits == 0
+    ber = 1;
+    warning('sim_mimo_alamouti_ofdm:NoBitsDetected', ...
+        'No detected bits. Returning BER=1.');
+    return;
+end
+
+bits_ref = bits(1:effectiveBits);
+bits_det = bits_hat(1:effectiveBits);
+ber = nnz(bits_ref(:) ~= bits_det(:)) / effectiveBits;
 
 end
+

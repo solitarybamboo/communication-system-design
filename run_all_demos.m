@@ -1,15 +1,16 @@
-%% 通信系统设计仿真平台 v2.1 - 一键运行所有演示
+%% 通信系统设计仿真平台 v2.3 - 一键运行所有演示
 %
-% 本脚本依次运行所有功能演示，完整展示v2.1版本的核心改进
+% 本脚本依次运行所有功能演示，完整展示v2.3版本的核心改进
 %
 % 包含的演示:
 %   1. 天线配置对比 (SISO/SIMO/MISO/MIMO)
-%   2. v2.1新功能展示 (瑞利信道/信道估计/自适应量化/向量化)
-%   3. 原main BER对比仿真 (Uncoded/Hard/Soft)
+%   2. 编码方案对比 (Uncoded/Hard/Soft)
+%   3. v2.3稳健功能展示 (瑞利信道/信道估计/自适应量化/向量化)
 %
-% v2.1 改进:
-%   - 辅助仿真函数模块化：移至simulation目录，遵循项目规范
-%   - 核心功能独立化：信道估计、软判决量化等核心功能已在src目录中
+% v2.3 改进:
+%   - 展示脚本鲁棒化：Monte Carlo统计增强与异常值重试
+%   - 仿真链路一致性：统一Alamouti-OFDM收发处理与边界保护
+%   - 文档与版本更新：新增v2.3更新日志与方案文档
 %
 % 运行: run('run_all_demos.m')
 %
@@ -17,8 +18,8 @@
 %
 
 % 作者: 通信系统设计仿真平台改进团队
-% 版本: v2.1
-% 日期: 2026-03-18
+% 版本: v2.3
+% 日期: 2026-03-19
 
 projectRoot = fileparts(mfilename('fullpath'));
 if isempty(projectRoot)
@@ -31,7 +32,7 @@ run_script = @(scriptName, demoLabel) local_run_script(projectRoot, scriptName, 
 fprintf('\n');
 fprintf('╔═══════════════════════════════════════════════════════════════════════════════╗\n');
 fprintf('║                                                                               ║\n');
-fprintf('║          通信系统设计仿真平台 v2.2 - 完整功能演示                                 ║\n');
+fprintf('║          通信系统设计仿真平台 v2.3 - 完整功能演示                                 ║\n');
 fprintf('║                                                                               ║\n');
 fprintf('║   本演示将展示以下核心功能:                                                      ║\n');
 fprintf('║     1. SISO/SIMO/MISO/MIMO 天线配置BER性能对比（无编码）                          ║\n');
@@ -82,10 +83,10 @@ fprintf('  演示2完成! 耗时: %.1f 秒\n', time2);
 fprintf('  按任意键继续下一个演示...\n');
 pause;
 
-%% 演示3: v2.1新功能展示
+%% 演示3: v2.3稳健功能展示
 fprintf('\n');
 fprintf('╔═══════════════════════════════════════════════════════════════════════════════╗\n');
-fprintf('║   演示 3/3: v2.1 新功能展示 (瑞利信道/信道估计/自适应量化/向量化)                   ║\n');
+fprintf('║   演示 3/3: v2.3 稳健功能展示 (瑞利信道/信道估计/自适应量化/向量化)                   ║\n');
 fprintf('╚═══════════════════════════════════════════════════════════════════════════════╝\n');
 fprintf('\n');
 
@@ -105,13 +106,18 @@ fprintf('║                                                                    
 fprintf('║   已生成的图表:                                                                 ║\n');
 fprintf('║     - results/antenna_config_uncoded_comparison.png  (天线配置对比图)           ║\n');
 fprintf('║     - results/coding_schemes_comparison.png          (编码方案对比图)           ║\n');
-fprintf('║     - results/v2_features_showcase.png               (v2.1功能展示图)           ║\n');
+fprintf('║     - results/v2_features_showcase.png               (v2.3功能展示图)           ║\n');
 fprintf('║                                                                               ║\n');
 fprintf('║   总耗时: %.1f 秒 (%.1f 分钟)                                                   ║\n', time1+time2+time3, (time1+time2+time3)/60);
 fprintf('║                                                                               ║\n');
 fprintf('╠═══════════════════════════════════════════════════════════════════════════════╣\n');
 fprintf('║                                                                               ║\n');
-fprintf('║   v2.2 版本主要改进:                                                            ║\n');
+fprintf('║   v2.3 版本主要改进:                                                            ║\n');
+fprintf('║                                                                               ║\n');
+fprintf('║   [稳健性增强] (v2.3 新增)                                                      ║\n');
+fprintf('║     - 瑞利BER采用Monte Carlo统计增强，新增异常值重试机制                            ║\n');
+fprintf('║     - 仿真函数统一边界保护，提升极端条件下稳定性                                   ║\n');
+fprintf('║     - 展示图表新增误差棒和稳健计时，结果可解释性更强                                ║\n');
 fprintf('║                                                                               ║\n');
 fprintf('║   [演示结构优化] (v2.2 新增)                                                    ║\n');
 fprintf('║     - 拆分演示1：天线配置 vs 编码方案分离，消除70%%重复                              ║\n');
@@ -144,7 +150,7 @@ fprintf('║     - 完整的API参考文档                                     
 fprintf('║                                                                               ║\n');
 fprintf('╚═══════════════════════════════════════════════════════════════════════════════╝\n');
 fprintf('\n');
-fprintf('感谢使用通信系统设计仿真平台 v2.2!\n');
+fprintf('感谢使用通信系统设计仿真平台 v2.3!\n');
 fprintf('\n');
 
 %% 本地辅助函数

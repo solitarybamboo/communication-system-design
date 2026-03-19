@@ -55,7 +55,7 @@ fprintf('───────────────────────�
 % 仿真参数
 Nfft = 64;
 cpLen = 16;
-totalBits = 50000;
+totalBits = 100000;  % 增加仿真比特数以提高统计稳定性
 snr_dB_rayleigh = 0:2:24;  % 瑞利信道需要更高SNR
 num_snr = length(snr_dB_rayleigh);
 
@@ -158,8 +158,8 @@ fprintf('  自适应量化根据信噪比动态调整量化范围\n');
 fprintf('───────────────────────────────────────────────────────────────────────\n');
 
 % 编码系统参数
-infoBitsLen = 10000;
-snr_coded = 1:0.5:8;
+infoBitsLen = 50000;  % 增加比特数以平滑BER曲线
+snr_coded = 1:1:8;  % 减少采样点以保持运行时间
 num_snr_coded = length(snr_coded);
 
 ber_fixed_quant = zeros(1, num_snr_coded);
@@ -295,6 +295,14 @@ semilogy(snr_dB_rayleigh, ber_ls_plot, 'g-d', 'LineWidth', 2, 'MarkerSize', 6, .
     'DisplayName', '瑞利信道(LS估计)');
 semilogy(snr_dB_rayleigh, ber_mmse_plot, 'm-^', 'LineWidth', 2, 'MarkerSize', 6, ...
     'DisplayName', '瑞利信道(MMSE估计)');
+
+% 添加理论BER曲线
+snr_linear_ray = 10.^(snr_dB_rayleigh/10);
+% 瑞利衰落BPSK理论BER (SISO)
+ber_rayleigh_theory = 0.5 * (1 - sqrt(snr_linear_ray ./ (1 + snr_linear_ray)));
+semilogy(snr_dB_rayleigh, ber_rayleigh_theory, 'k--', 'LineWidth', 1.5, ...
+    'DisplayName', '理论值 (瑞利SISO)');
+
 grid on;
 xlabel('SNR (dB)', 'FontSize', 11);
 ylabel('BER', 'FontSize', 11);

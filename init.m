@@ -29,6 +29,7 @@ subdirs = {
     'src/channel'       % 信道模块
     'src/coding'        % 信道编码模块
     'simulation'        % 仿真脚本
+    'demos/results'     % 演示脚本
 };
 
 switch lower(action)

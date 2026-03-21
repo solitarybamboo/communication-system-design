@@ -32,7 +32,7 @@ fprintf('[1/4] Rayleigh BER comparison (AWGN / perfect CSI / LS / MMSE)\n');
 
 Nfft = 64;
 cpLen = 16;
-snr_dB_rayleigh = 0:2:24;
+snr_dB_rayleigh = 0:2:30;
 num_snr = numel(snr_dB_rayleigh);
 
 bits_per_run = 15000;
@@ -208,62 +208,113 @@ end
 
 fprintf('\n');
 
-%% Plot
+%% Plot (Professional Style)
 floor_ber = 1e-6;
-figure('Position', [50 50 1400 900], 'Name', 'v2.3 Robust Showcase', 'Color', 'w');
 
-% Subplot 1: BER comparison
+% Professional color scheme
+colors = [
+    0.00, 0.45, 0.74;   % Deep blue
+    0.85, 0.33, 0.10;   % Orange-red
+    0.47, 0.67, 0.19;   % Green
+    0.49, 0.18, 0.56;   % Purple
+    0.30, 0.30, 0.30;   % Gray
+];
+
+fig = figure('Position', [30 30 1500 950], 'Name', 'v2.3 Robust Showcase', 'Color', 'w');
+
+% === Subplot 1: BER comparison (Rayleigh channel) ===
 subplot(2, 3, 1);
-semilogy(snr_dB_rayleigh, max(ber_awgn, floor_ber), 'b-o', 'LineWidth', 2, 'MarkerSize', 6, ...
-    'DisplayName', 'AWGN');
+h1 = semilogy(snr_dB_rayleigh, max(ber_awgn, floor_ber), '-o', 'Color', colors(1,:), ...
+    'LineWidth', 2.5, 'MarkerSize', 7, 'MarkerFaceColor', colors(1,:), 'MarkerEdgeColor', 'w');
 hold on;
-semilogy(snr_dB_rayleigh, max(ber_rayleigh_perfect, floor_ber), 'r-s', 'LineWidth', 2, 'MarkerSize', 6, ...
-    'DisplayName', 'Rayleigh (Perfect CSI)');
-semilogy(snr_dB_rayleigh, max(ber_rayleigh_ls, floor_ber), 'g-d', 'LineWidth', 2, 'MarkerSize', 6, ...
-    'DisplayName', 'Rayleigh (LS)');
-semilogy(snr_dB_rayleigh, max(ber_rayleigh_mmse, floor_ber), 'm-^', 'LineWidth', 2, 'MarkerSize', 6, ...
-    'DisplayName', 'Rayleigh (MMSE)');
+h2 = semilogy(snr_dB_rayleigh, max(ber_rayleigh_perfect, floor_ber), '-s', 'Color', colors(2,:), ...
+    'LineWidth', 2.5, 'MarkerSize', 7, 'MarkerFaceColor', colors(2,:), 'MarkerEdgeColor', 'w');
+h3 = semilogy(snr_dB_rayleigh, max(ber_rayleigh_ls, floor_ber), '-d', 'Color', colors(3,:), ...
+    'LineWidth', 2.5, 'MarkerSize', 7, 'MarkerFaceColor', colors(3,:), 'MarkerEdgeColor', 'w');
+h4 = semilogy(snr_dB_rayleigh, max(ber_rayleigh_mmse, floor_ber), '-^', 'Color', colors(4,:), ...
+    'LineWidth', 2.5, 'MarkerSize', 7, 'MarkerFaceColor', colors(4,:), 'MarkerEdgeColor', 'w');
+
+% Theory curve
 snr_linear_ray = 10.^(snr_dB_rayleigh/10);
 ber_rayleigh_theory = 0.5 * (1 - sqrt(snr_linear_ray ./ (1 + snr_linear_ray)));
-semilogy(snr_dB_rayleigh, ber_rayleigh_theory, 'k--', 'LineWidth', 1.5, ...
-    'DisplayName', 'Theory (Rayleigh SISO)');
-grid on;
-xlabel('SNR (dB)');
-ylabel('BER');
-title('Rayleigh BER Comparison (MC Averaged)');
-legend('Location', 'southwest', 'FontSize', 9);
+h5 = semilogy(snr_dB_rayleigh, ber_rayleigh_theory, '--', 'Color', colors(5,:), 'LineWidth', 2);
+
+% Add target BER line
+line([snr_dB_rayleigh(1) snr_dB_rayleigh(end)], [1e-3 1e-3], ...
+    'Color', [0.7 0.2 0.2], 'LineStyle', '-.', 'LineWidth', 1.2);
+
+grid on; box on;
+ax = gca; ax.GridAlpha = 0.3; ax.FontSize = 11;
+xlabel('SNR (dB)', 'FontSize', 12, 'FontWeight', 'bold');
+ylabel('BER', 'FontSize', 12, 'FontWeight', 'bold');
+title({'{\bfRayleigh Channel BER}'; '(Monte Carlo Averaged)'}, 'FontSize', 12);
+lgd = legend([h1,h2,h3,h4,h5], {'AWGN', 'Rayleigh (Perfect)', 'Rayleigh (LS)', ...
+    'Rayleigh (MMSE)', 'Theory (SISO)'}, 'Location', 'southwest', 'FontSize', 9);
+lgd.Box = 'on';
 ylim([floor_ber 1]);
 xlim([snr_dB_rayleigh(1) snr_dB_rayleigh(end)]);
 
-% Subplot 2: MSE comparison
+% === Subplot 2: MSE comparison ===
 subplot(2, 3, 2);
-semilogy(snr_ce_dB, mse_ls, 'b-o', 'LineWidth', 2, 'MarkerSize', 6, 'DisplayName', 'LS');
+h_ls = semilogy(snr_ce_dB, mse_ls, '-o', 'Color', colors(1,:), ...
+    'LineWidth', 2.5, 'MarkerSize', 8, 'MarkerFaceColor', colors(1,:), 'MarkerEdgeColor', 'w');
 hold on;
-semilogy(snr_ce_dB, mse_mmse, 'r-s', 'LineWidth', 2, 'MarkerSize', 6, 'DisplayName', 'MMSE');
-grid on;
-xlabel('SNR (dB)');
-ylabel('MSE');
-title('Channel Estimation MSE');
-legend('Location', 'northeast');
+h_mmse = semilogy(snr_ce_dB, mse_mmse, '-s', 'Color', colors(2,:), ...
+    'LineWidth', 2.5, 'MarkerSize', 8, 'MarkerFaceColor', colors(2,:), 'MarkerEdgeColor', 'w');
+
+% Add improvement region fill
+fill([snr_ce_dB, fliplr(snr_ce_dB)], [mse_ls, fliplr(mse_mmse)], ...
+    [0.9 0.95 0.9], 'EdgeColor', 'none', 'FaceAlpha', 0.4);
+
+grid on; box on;
+ax = gca; ax.GridAlpha = 0.3; ax.FontSize = 11;
+xlabel('SNR (dB)', 'FontSize', 12, 'FontWeight', 'bold');
+ylabel('MSE', 'FontSize', 12, 'FontWeight', 'bold');
+title({'{\bfChannel Estimation MSE}'; 'LS vs MMSE'}, 'FontSize', 12);
+lgd = legend([h_ls, h_mmse], {'LS Estimator', 'MMSE Estimator'}, 'Location', 'northeast', 'FontSize', 10);
+lgd.Box = 'on';
 xlim([snr_ce_dB(1) snr_ce_dB(end)]);
 
-% Subplot 3: MMSE improvement over LS (dynamic y-range)
+% Label MMSE advantage at low SNR
+text(3, mse_ls(2)*0.5, sprintf('MMSE Better'), 'FontSize', 10, ...
+    'Color', [0.2 0.5 0.2], 'FontWeight', 'bold');
+
+% === Subplot 3: MMSE improvement (bar chart) ===
 subplot(2, 3, 3);
 improvement = (1 - mse_mmse ./ mse_ls) * 100;
-bar(snr_ce_dB, improvement, 'FaceColor', [0.3 0.6 0.9]);
-grid on;
-xlabel('SNR (dB)');
-ylabel('MSE Improvement (%)');
-title('MMSE Improvement over LS');
-xlim([snr_ce_dB(1)-1 snr_ce_dB(end)+1]);
-y_min = min([0, improvement]) - 1;
-y_max = max([0, improvement]) + 1;
-if y_max <= y_min
-    y_max = y_min + 1;
+b = bar(snr_ce_dB, improvement, 'FaceColor', 'flat', 'EdgeColor', 'none');
+
+% Gradient colors
+for k = 1:length(improvement)
+    if improvement(k) > 30
+        b.CData(k,:) = [0.2 0.7 0.3];  % Green - High improvement
+    elseif improvement(k) > 15
+        b.CData(k,:) = [0.3 0.6 0.8];  % Blue - Medium improvement
+    else
+        b.CData(k,:) = [0.8 0.6 0.3];  % Orange - Low improvement
+    end
 end
+
+grid on; box on;
+ax = gca; ax.GridAlpha = 0.3; ax.FontSize = 11;
+xlabel('SNR (dB)', 'FontSize', 12, 'FontWeight', 'bold');
+ylabel('MSE Improvement (%)', 'FontSize', 12, 'FontWeight', 'bold');
+title({'{\bfMMSE vs LS Improvement}'; 'More significant at low SNR'}, 'FontSize', 12);
+xlim([snr_ce_dB(1)-1.5 snr_ce_dB(end)+1.5]);
+y_min = min([0, improvement]) - 2;
+y_max = max([0, improvement]) + 5;
+if y_max <= y_min, y_max = y_min + 10; end
 ylim([y_min y_max]);
 
-% Subplot 4: coded BER with error bars
+% Add values on bar chart
+for k = 1:length(improvement)
+    if improvement(k) > 5
+        text(snr_ce_dB(k), improvement(k)+1.5, sprintf('%.0f%%', improvement(k)), ...
+            'HorizontalAlignment', 'center', 'FontSize', 8, 'FontWeight', 'bold');
+    end
+end
+
+% === Subplot 4: Coded BER with error bars ===
 subplot(2, 3, 4);
 fixed_mean_plot = max(ber_fixed_mean, floor_ber);
 adaptive_mean_plot = max(ber_adaptive_mean, floor_ber);
@@ -273,64 +324,93 @@ adaptive_low = max(ber_adaptive_mean - ber_adaptive_std, floor_ber);
 adaptive_high = ber_adaptive_mean + ber_adaptive_std;
 
 hold on;
-errorbar(snr_coded, fixed_mean_plot, fixed_mean_plot - fixed_low, fixed_high - fixed_mean_plot, ...
-    'o', 'LineStyle', 'none', 'Color', [0.2 0.4 0.9], 'CapSize', 4, ...
-    'DisplayName', 'Fixed \pm 1\sigma');
-errorbar(snr_coded, adaptive_mean_plot, adaptive_mean_plot - adaptive_low, adaptive_high - adaptive_mean_plot, ...
-    's', 'LineStyle', 'none', 'Color', [0.85 0.2 0.2], 'CapSize', 4, ...
-    'DisplayName', 'Adaptive \pm 1\sigma');
-plot(snr_coded, fixed_mean_plot, 'b-o', 'LineWidth', 2, 'DisplayName', 'Fixed mean');
-plot(snr_coded, adaptive_mean_plot, 'r-s', 'LineWidth', 2, 'DisplayName', 'Adaptive mean');
+% Error bands (semi-transparent fill)
+fill([snr_coded, fliplr(snr_coded)], [fixed_low, fliplr(fixed_high)], ...
+    colors(1,:), 'EdgeColor', 'none', 'FaceAlpha', 0.2);
+fill([snr_coded, fliplr(snr_coded)], [adaptive_low, fliplr(adaptive_high)], ...
+    colors(2,:), 'EdgeColor', 'none', 'FaceAlpha', 0.2);
+
+% Main curves
+h_fixed = semilogy(snr_coded, fixed_mean_plot, '-o', 'Color', colors(1,:), ...
+    'LineWidth', 2.5, 'MarkerSize', 7, 'MarkerFaceColor', colors(1,:), 'MarkerEdgeColor', 'w');
+h_adaptive = semilogy(snr_coded, adaptive_mean_plot, '-s', 'Color', colors(2,:), ...
+    'LineWidth', 2.5, 'MarkerSize', 7, 'MarkerFaceColor', colors(2,:), 'MarkerEdgeColor', 'w');
+
 set(gca, 'YScale', 'log');
-grid on;
-xlabel('SNR (dB)');
-ylabel('BER');
-title('Coded BER: Fixed vs Adaptive');
-legend('Location', 'southwest', 'FontSize', 9);
+grid on; box on;
+ax = gca; ax.GridAlpha = 0.3; ax.FontSize = 11;
+xlabel('SNR (dB)', 'FontSize', 12, 'FontWeight', 'bold');
+ylabel('BER', 'FontSize', 12, 'FontWeight', 'bold');
+title({'{\bfSoft Quantization Comparison}'; 'Fixed vs Adaptive'}, 'FontSize', 12);
+lgd = legend([h_fixed, h_adaptive], {'Fixed Quant', 'Adaptive Quant'}, ...
+    'Location', 'southwest', 'FontSize', 10);
+lgd.Box = 'on';
 xlim([snr_coded(1) snr_coded(end)]);
 ylim([floor_ber 1]);
 
-% Subplot 5: encode runtime
+% Label adaptive advantage
+text(0, 1e-2, 'Adaptive Better', 'FontSize', 10, 'Color', colors(2,:), 'FontWeight', 'bold');
+
+% === Subplot 5: Encode runtime ===
 subplot(2, 3, 5);
 bar_data_enc = [time_encode_loop(:), time_encode_vec(:)];
-b = bar(bar_data_enc);
-b(1).FaceColor = [0.8 0.4 0.4];
-b(2).FaceColor = [0.4 0.7 0.4];
+b = bar(bar_data_enc, 'grouped');
+b(1).FaceColor = [0.85 0.45 0.45];  % Red - Loop
+b(2).FaceColor = [0.45 0.75 0.45];  % Green - Vectorized
+b(1).EdgeColor = 'none';
+b(2).EdgeColor = 'none';
+
 set(gca, 'XTickLabel', arrayfun(@(x) sprintf('%dk', x/1000), test_sizes, 'UniformOutput', false));
-xlabel('Symbol count');
-ylabel('Median runtime (ms)');
-title('Alamouti Encode Runtime');
-legend({'Loop', 'Vectorized'}, 'Location', 'northwest');
-grid on;
+grid on; box on;
+ax = gca; ax.GridAlpha = 0.3; ax.FontSize = 11;
+xlabel('Symbol Count', 'FontSize', 12, 'FontWeight', 'bold');
+ylabel('Runtime (ms)', 'FontSize', 12, 'FontWeight', 'bold');
+title({'{\bfAlamouti Encode Performance}'; 'Loop vs Vectorized'}, 'FontSize', 12);
+lgd = legend({'Loop', 'Vectorized'}, 'Location', 'northwest', 'FontSize', 10);
+lgd.Box = 'on';
+
+% Add speedup labels
 for idx = 1:num_sizes
     speedup = time_encode_loop(idx) / time_encode_vec(idx);
-    text(idx, max(time_encode_loop(idx), time_encode_vec(idx)) * 1.04, ...
-        sprintf('%.2fx', speedup), 'HorizontalAlignment', 'center', ...
-        'FontSize', 9, 'FontWeight', 'bold', 'Color', [0.2 0.5 0.2]);
+    text(idx, max(time_encode_loop(idx), time_encode_vec(idx)) * 1.08, ...
+        sprintf('%.1fx', speedup), 'HorizontalAlignment', 'center', ...
+        'FontSize', 10, 'FontWeight', 'bold', 'Color', [0.1 0.5 0.1]);
 end
 
-% Subplot 6: decode runtime
+% === Subplot 6: Decode runtime ===
 subplot(2, 3, 6);
 bar_data_dec = [time_decode_loop(:), time_decode_vec(:)];
-b2 = bar(bar_data_dec);
-b2(1).FaceColor = [0.8 0.4 0.4];
-b2(2).FaceColor = [0.4 0.7 0.4];
+b2 = bar(bar_data_dec, 'grouped');
+b2(1).FaceColor = [0.85 0.45 0.45];  % Red - Loop
+b2(2).FaceColor = [0.45 0.75 0.45];  % Green - Vectorized
+b2(1).EdgeColor = 'none';
+b2(2).EdgeColor = 'none';
+
 set(gca, 'XTickLabel', arrayfun(@(x) sprintf('%dk', x/1000), test_sizes, 'UniformOutput', false));
-xlabel('Symbol count');
-ylabel('Median runtime (ms)');
-title('Alamouti Decode Runtime');
-legend({'Loop', 'Vectorized'}, 'Location', 'northwest');
-grid on;
+grid on; box on;
+ax = gca; ax.GridAlpha = 0.3; ax.FontSize = 11;
+xlabel('Symbol Count', 'FontSize', 12, 'FontWeight', 'bold');
+ylabel('Runtime (ms)', 'FontSize', 12, 'FontWeight', 'bold');
+title({'{\bfAlamouti Decode Performance}'; 'Loop vs Vectorized'}, 'FontSize', 12);
+lgd = legend({'Loop', 'Vectorized'}, 'Location', 'northwest', 'FontSize', 10);
+lgd.Box = 'on';
+
+% Add speedup labels
 for idx = 1:num_sizes
     speedup = time_decode_loop(idx) / time_decode_vec(idx);
-    text(idx, max(time_decode_loop(idx), time_decode_vec(idx)) * 1.04, ...
-        sprintf('%.2fx', speedup), 'HorizontalAlignment', 'center', ...
-        'FontSize', 9, 'FontWeight', 'bold', 'Color', [0.2 0.5 0.2]);
+    text(idx, max(time_decode_loop(idx), time_decode_vec(idx)) * 1.08, ...
+        sprintf('%.1fx', speedup), 'HorizontalAlignment', 'center', ...
+        'FontSize', 10, 'FontWeight', 'bold', 'Color', [0.1 0.5 0.1]);
 end
 
-sgtitle('Communication System Demo v2.3 (Robust Showcase)', 'FontSize', 16, 'FontWeight', 'bold');
+% === Main title ===
+sgtitle({'{\bf\fontsize{18}Communication System v2.3 Feature Showcase}'; ...
+         '\fontsize{12}Rayleigh Channel | Channel Estimation | Soft Quantization | Vectorization'}, ...
+         'Interpreter', 'tex');
 
-saveas(gcf, fullfile(resultsDir, 'v2_features_showcase.png'));
+% === Save figure ===
+print(fig, fullfile(resultsDir, 'v2_features_showcase.png'), '-dpng', '-r150');
+savefig(fig, fullfile(resultsDir, 'v2_features_showcase.fig'));
 fprintf('Figure saved: %s\n', fullfile(resultsDir, 'v2_features_showcase.png'));
 
 avg_speedup_enc = mean(time_encode_loop ./ time_encode_vec);

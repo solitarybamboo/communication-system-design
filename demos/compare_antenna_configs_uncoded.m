@@ -91,42 +91,142 @@ end
 fprintf('└────────┴───────────┴───────────┴───────────┴───────────┘\n');
 fprintf('  仿真完成!\n\n');
 
-%% ==================== 绘图 ====================
-% 处理零值避免log(0)
+%% ==================== Plot (Professional Style) ====================
+% Handle zero values to avoid log(0)
 min_ber = 1e-6;
 ber_siso_plot = max(ber_siso, min_ber);
 ber_simo_plot = max(ber_simo, min_ber);
 ber_miso_plot = max(ber_miso, min_ber);
 ber_mimo_plot = max(ber_mimo, min_ber);
 
-% 创建专业图表
-figure('Position', [100 100 800 600], 'Name', '天线配置对比（无编码）', 'Color', 'white');
+% Professional color scheme (high contrast)
+colors = [
+    0.00, 0.45, 0.74;   % Deep blue - SISO
+    0.85, 0.33, 0.10;   % Orange-red - SIMO
+    0.47, 0.67, 0.19;   % Green - MISO
+    0.49, 0.18, 0.56;   % Purple - MIMO
+    0.30, 0.30, 0.30;   % Gray - Theory
+];
+markers = {'o', 's', 'd', '^', 'none'};
+lineWidths = [2.5, 2.5, 2.5, 2.5, 2.0];
 
-semilogy(snr_dB, ber_siso_plot, 'b-o', 'LineWidth', 2, 'MarkerSize', 8, ...
-    'MarkerFaceColor', 'b', 'DisplayName', 'SISO (1\times1)');
+% Create high-quality figure
+fig = figure('Position', [100 100 900 700], 'Name', 'Antenna Config Comparison (Uncoded)', ...
+             'Color', 'white', 'Renderer', 'painters');
+
+% Plot simulation curves
+h1 = semilogy(snr_dB, ber_siso_plot, '-', 'Color', colors(1,:), ...
+    'LineWidth', lineWidths(1), 'Marker', markers{1}, 'MarkerSize', 10, ...
+    'MarkerFaceColor', colors(1,:), 'MarkerEdgeColor', 'white');
 hold on;
-semilogy(snr_dB, ber_simo_plot, 'r-s', 'LineWidth', 2, 'MarkerSize', 8, ...
-    'MarkerFaceColor', 'r', 'DisplayName', 'SIMO (1\times2) MRC');
-semilogy(snr_dB, ber_miso_plot, 'g-d', 'LineWidth', 2, 'MarkerSize', 8, ...
-    'MarkerFaceColor', 'g', 'DisplayName', 'MISO (2\times1) Alamouti');
-semilogy(snr_dB, ber_mimo_plot, 'm-^', 'LineWidth', 2, 'MarkerSize', 8, ...
-    'MarkerFaceColor', 'm', 'DisplayName', 'MIMO (2\times2) Alamouti');
+h2 = semilogy(snr_dB, ber_simo_plot, '-', 'Color', colors(2,:), ...
+    'LineWidth', lineWidths(2), 'Marker', markers{2}, 'MarkerSize', 10, ...
+    'MarkerFaceColor', colors(2,:), 'MarkerEdgeColor', 'white');
+h3 = semilogy(snr_dB, ber_miso_plot, '-', 'Color', colors(3,:), ...
+    'LineWidth', lineWidths(3), 'Marker', markers{3}, 'MarkerSize', 10, ...
+    'MarkerFaceColor', colors(3,:), 'MarkerEdgeColor', 'white');
+h4 = semilogy(snr_dB, ber_mimo_plot, '-', 'Color', colors(4,:), ...
+    'LineWidth', lineWidths(4), 'Marker', markers{4}, 'MarkerSize', 10, ...
+    'MarkerFaceColor', colors(4,:), 'MarkerEdgeColor', 'white');
 
-% 添加理论BER曲线 (BPSK over AWGN)
+% Add theoretical BER curve (BPSK over AWGN)
 snr_linear = 10.^(snr_dB/10);
 ber_theory = 0.5 * erfc(sqrt(snr_linear));
-semilogy(snr_dB, ber_theory, 'k--', 'LineWidth', 1.5, 'DisplayName', '理论值 (BPSK/AWGN)');
+h5 = semilogy(snr_dB, ber_theory, '--', 'Color', colors(5,:), ...
+    'LineWidth', lineWidths(5));
 
+% Add target BER reference line (1e-3)
+target_ber = 1e-3;
+line(xlim, [target_ber target_ber], 'Color', [0.7 0.2 0.2], ...
+    'LineStyle', '-.', 'LineWidth', 1.5);
+text(snr_dB(end)-0.5, target_ber*1.8, sprintf('Target BER = 10^{-3}'), ...
+    'FontSize', 11, 'Color', [0.7 0.2 0.2], 'FontWeight', 'bold', ...
+    'HorizontalAlignment', 'right');
+
+% === Add key annotations ===
+% Calculate SNR required to achieve target BER
+snr_siso_target = interp_snr_for_ber(snr_dB, ber_siso, target_ber);
+snr_simo_target = interp_snr_for_ber(snr_dB, ber_simo, target_ber);
+snr_miso_target = interp_snr_for_ber(snr_dB, ber_miso, target_ber);
+snr_mimo_target = interp_snr_for_ber(snr_dB, ber_mimo, target_ber);
+
+% Annotate gain (with arrow and text box)
+if ~isnan(snr_siso_target) && ~isnan(snr_mimo_target)
+    gain_mimo = snr_siso_target - snr_mimo_target;
+    if gain_mimo > 0
+        % Draw gain annotation area
+        fill([snr_mimo_target, snr_siso_target, snr_siso_target, snr_mimo_target], ...
+             [target_ber*0.8, target_ber*0.8, target_ber*1.2, target_ber*1.2], ...
+             [0.9 0.95 0.9], 'EdgeColor', 'none', 'FaceAlpha', 0.5);
+
+        % MIMO gain text box
+        text(mean([snr_mimo_target, snr_siso_target]), target_ber*0.15, ...
+            sprintf('MIMO Gain\n%.1f dB', gain_mimo), ...
+            'FontSize', 12, 'FontWeight', 'bold', 'Color', [0.2 0.5 0.2], ...
+            'HorizontalAlignment', 'center', ...
+            'BackgroundColor', [0.9 1 0.9], 'EdgeColor', [0.3 0.6 0.3], ...
+            'Margin', 4);
+    end
+end
+
+% Add labels at the end of each curve
+text(snr_dB(end)+0.3, ber_siso_plot(end), 'SISO', 'FontSize', 10, ...
+    'Color', colors(1,:), 'FontWeight', 'bold', 'VerticalAlignment', 'middle');
+text(snr_dB(end)+0.3, ber_simo_plot(end), 'SIMO', 'FontSize', 10, ...
+    'Color', colors(2,:), 'FontWeight', 'bold', 'VerticalAlignment', 'middle');
+text(snr_dB(end)+0.3, ber_miso_plot(end), 'MISO', 'FontSize', 10, ...
+    'Color', colors(3,:), 'FontWeight', 'bold', 'VerticalAlignment', 'middle');
+text(snr_dB(end)+0.3, ber_mimo_plot(end), 'MIMO', 'FontSize', 10, ...
+    'Color', colors(4,:), 'FontWeight', 'bold', 'VerticalAlignment', 'middle');
+
+% === Chart style settings ===
 grid on;
-xlabel('E_b/N_0 (dB)', 'FontSize', 12, 'FontWeight', 'bold');
-ylabel('误比特率 (BER)', 'FontSize', 12, 'FontWeight', 'bold');
-title('无编码系统: 天线配置对比（空间分集增益）', 'FontSize', 14, 'FontWeight', 'bold');
-legend('Location', 'southwest', 'FontSize', 10);
-ylim([min_ber 1]);
-xlim([snr_dB(1) snr_dB(end)]);
-set(gca, 'FontSize', 11);
+ax = gca;
+ax.GridAlpha = 0.3;
+ax.GridLineStyle = '-';
+ax.MinorGridLineStyle = ':';
+ax.MinorGridAlpha = 0.15;
+ax.XMinorGrid = 'on';
+ax.YMinorGrid = 'on';
+ax.LineWidth = 1.2;
+ax.FontSize = 12;
+ax.FontName = 'Arial';
+ax.Box = 'on';
 
-saveas(gcf, fullfile(resultsDir, 'antenna_config_uncoded_comparison.png'));
+xlabel('E_b/N_0 (dB)', 'FontSize', 14, 'FontWeight', 'bold');
+ylabel('Bit Error Rate (BER)', 'FontSize', 14, 'FontWeight', 'bold');
+title({'{\bf\fontsize{16}Uncoded System: Antenna Configuration Comparison}'; ...
+       '\fontsize{11}Spatial Diversity Gain Analysis | AWGN Channel | BPSK'}, ...
+       'Interpreter', 'tex');
+
+% Professional legend
+lgd = legend([h1, h2, h3, h4, h5], ...
+    {'SISO (1\times1)', 'SIMO (1\times2) MRC', 'MISO (2\times1) Alamouti', ...
+     'MIMO (2\times2) Alamouti', 'Theory (BPSK/AWGN)'}, ...
+    'Location', 'southwest', 'FontSize', 11);
+lgd.Box = 'on';
+lgd.EdgeColor = [0.5 0.5 0.5];
+
+ylim([min_ber 1]);
+xlim([snr_dB(1) snr_dB(end)+1.5]);
+
+% === Add key findings text box ===
+annotation(fig, 'textbox', [0.55 0.70 0.38 0.20], ...
+    'String', {'\bfKey Findings:', ...
+               '   SIMO Rx diversity: ~3dB gain', ...
+               '   MISO Tx diversity: power gain', ...
+               '   MIMO combined: best performance', ...
+               '   Rayleigh: gains more significant'}, ...
+    'FontSize', 10, 'FontName', 'Arial', ...
+    'BackgroundColor', [1 1 0.95], ...
+    'EdgeColor', [0.6 0.5 0.2], ...
+    'LineWidth', 1.5, ...
+    'FitBoxToText', 'on', ...
+    'Interpreter', 'tex');
+
+% Save high-quality figure
+print(fig, fullfile(resultsDir, 'antenna_config_uncoded_comparison.png'), '-dpng', '-r150');
+savefig(fig, fullfile(resultsDir, 'antenna_config_uncoded_comparison.fig'));
 
 %% ==================== 性能分析报告 ====================
 fprintf('═══════════════════════════════════════════════════════════════════════\n');

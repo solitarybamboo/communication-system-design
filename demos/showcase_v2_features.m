@@ -221,6 +221,9 @@ colors = [
 ];
 
 fig = figure('Position', [30 30 1500 950], 'Name', 'v2.3 Robust Showcase', 'Color', 'w');
+set(fig, 'DefaultAxesFontName', 'Microsoft YaHei');
+set(fig, 'DefaultTextFontName', 'Microsoft YaHei');
+set(fig, 'DefaultLegendFontName', 'Microsoft YaHei');
 
 % === Subplot 1: BER comparison (Rayleigh channel) ===
 subplot(2, 3, 1);
@@ -247,9 +250,9 @@ grid on; box on;
 ax = gca; ax.GridAlpha = 0.3; ax.FontSize = 11;
 xlabel('SNR (dB)', 'FontSize', 12, 'FontWeight', 'bold');
 ylabel('BER', 'FontSize', 12, 'FontWeight', 'bold');
-title({'{\bfRayleigh Channel BER}'; '(Monte Carlo Averaged)'}, 'FontSize', 12);
-lgd = legend([h1,h2,h3,h4,h5], {'AWGN', 'Rayleigh (Perfect)', 'Rayleigh (LS)', ...
-    'Rayleigh (MMSE)', 'Theory (SISO)'}, 'Location', 'southwest', 'FontSize', 9);
+title({'{\bfRayleigh 信道 BER}'; '(Monte Carlo 平均)'}, 'FontSize', 12);
+lgd = legend([h1,h2,h3,h4,h5], {'AWGN', 'Rayleigh (完美 CSI)', 'Rayleigh (LS)', ...
+    'Rayleigh (MMSE)', '理论 (SISO)'}, 'Location', 'southwest', 'FontSize', 9);
 lgd.Box = 'on';
 ylim([floor_ber 1]);
 xlim([snr_dB_rayleigh(1) snr_dB_rayleigh(end)]);
@@ -270,13 +273,13 @@ grid on; box on;
 ax = gca; ax.GridAlpha = 0.3; ax.FontSize = 11;
 xlabel('SNR (dB)', 'FontSize', 12, 'FontWeight', 'bold');
 ylabel('MSE', 'FontSize', 12, 'FontWeight', 'bold');
-title({'{\bfChannel Estimation MSE}'; 'LS vs MMSE'}, 'FontSize', 12);
-lgd = legend([h_ls, h_mmse], {'LS Estimator', 'MMSE Estimator'}, 'Location', 'northeast', 'FontSize', 10);
+title({'{\bf信道估计 MSE}'; 'LS vs MMSE'}, 'FontSize', 12);
+lgd = legend([h_ls, h_mmse], {'LS 估计器', 'MMSE 估计器'}, 'Location', 'northeast', 'FontSize', 10);
 lgd.Box = 'on';
 xlim([snr_ce_dB(1) snr_ce_dB(end)]);
 
 % Label MMSE advantage at low SNR
-text(3, mse_ls(2)*0.5, sprintf('MMSE Better'), 'FontSize', 10, ...
+text(3, mse_ls(2)*0.5, sprintf('MMSE 更优'), 'FontSize', 10, ...
     'Color', [0.2 0.5 0.2], 'FontWeight', 'bold');
 
 % === Subplot 3: MMSE improvement (bar chart) ===
@@ -298,8 +301,8 @@ end
 grid on; box on;
 ax = gca; ax.GridAlpha = 0.3; ax.FontSize = 11;
 xlabel('SNR (dB)', 'FontSize', 12, 'FontWeight', 'bold');
-ylabel('MSE Improvement (%)', 'FontSize', 12, 'FontWeight', 'bold');
-title({'{\bfMMSE vs LS Improvement}'; 'More significant at low SNR'}, 'FontSize', 12);
+ylabel('MSE 改善 (%)', 'FontSize', 12, 'FontWeight', 'bold');
+title({'{\bfMMSE 相对 LS 的改善}'; '低 SNR 区间更显著'}, 'FontSize', 12);
 xlim([snr_ce_dB(1)-1.5 snr_ce_dB(end)+1.5]);
 y_min = min([0, improvement]) - 2;
 y_max = max([0, improvement]) + 5;
@@ -341,15 +344,15 @@ grid on; box on;
 ax = gca; ax.GridAlpha = 0.3; ax.FontSize = 11;
 xlabel('SNR (dB)', 'FontSize', 12, 'FontWeight', 'bold');
 ylabel('BER', 'FontSize', 12, 'FontWeight', 'bold');
-title({'{\bfSoft Quantization Comparison}'; 'Fixed vs Adaptive'}, 'FontSize', 12);
-lgd = legend([h_fixed, h_adaptive], {'Fixed Quant', 'Adaptive Quant'}, ...
+title({'{\bf软量化对比}'; '固定量化 vs 自适应量化'}, 'FontSize', 12);
+lgd = legend([h_fixed, h_adaptive], {'固定量化', '自适应量化'}, ...
     'Location', 'southwest', 'FontSize', 10);
 lgd.Box = 'on';
 xlim([snr_coded(1) snr_coded(end)]);
 ylim([floor_ber 1]);
 
 % Label adaptive advantage
-text(0, 1e-2, 'Adaptive Better', 'FontSize', 10, 'Color', colors(2,:), 'FontWeight', 'bold');
+text(0, 1e-2, '自适应更优', 'FontSize', 10, 'Color', colors(2,:), 'FontWeight', 'bold');
 
 % === Subplot 5: Encode runtime ===
 subplot(2, 3, 5);
@@ -363,10 +366,10 @@ b(2).EdgeColor = 'none';
 set(gca, 'XTickLabel', arrayfun(@(x) sprintf('%dk', x/1000), test_sizes, 'UniformOutput', false));
 grid on; box on;
 ax = gca; ax.GridAlpha = 0.3; ax.FontSize = 11;
-xlabel('Symbol Count', 'FontSize', 12, 'FontWeight', 'bold');
-ylabel('Runtime (ms)', 'FontSize', 12, 'FontWeight', 'bold');
-title({'{\bfAlamouti Encode Performance}'; 'Loop vs Vectorized'}, 'FontSize', 12);
-lgd = legend({'Loop', 'Vectorized'}, 'Location', 'northwest', 'FontSize', 10);
+xlabel('符号数', 'FontSize', 12, 'FontWeight', 'bold');
+ylabel('运行时间 (ms)', 'FontSize', 12, 'FontWeight', 'bold');
+title({'{\bfAlamouti 编码性能}'; '循环 vs 向量化'}, 'FontSize', 12);
+lgd = legend({'循环', '向量化'}, 'Location', 'northwest', 'FontSize', 10);
 lgd.Box = 'on';
 
 % Add speedup labels
@@ -389,10 +392,10 @@ b2(2).EdgeColor = 'none';
 set(gca, 'XTickLabel', arrayfun(@(x) sprintf('%dk', x/1000), test_sizes, 'UniformOutput', false));
 grid on; box on;
 ax = gca; ax.GridAlpha = 0.3; ax.FontSize = 11;
-xlabel('Symbol Count', 'FontSize', 12, 'FontWeight', 'bold');
-ylabel('Runtime (ms)', 'FontSize', 12, 'FontWeight', 'bold');
-title({'{\bfAlamouti Decode Performance}'; 'Loop vs Vectorized'}, 'FontSize', 12);
-lgd = legend({'Loop', 'Vectorized'}, 'Location', 'northwest', 'FontSize', 10);
+xlabel('符号数', 'FontSize', 12, 'FontWeight', 'bold');
+ylabel('运行时间 (ms)', 'FontSize', 12, 'FontWeight', 'bold');
+title({'{\bfAlamouti 解码性能}'; '循环 vs 向量化'}, 'FontSize', 12);
+lgd = legend({'循环', '向量化'}, 'Location', 'northwest', 'FontSize', 10);
 lgd.Box = 'on';
 
 % Add speedup labels
@@ -404,8 +407,8 @@ for idx = 1:num_sizes
 end
 
 % === Main title ===
-sgtitle({'{\bf\fontsize{18}Communication System v2.3 Feature Showcase}'; ...
-         '\fontsize{12}Rayleigh Channel | Channel Estimation | Soft Quantization | Vectorization'}, ...
+sgtitle({'{\bf\fontsize{18}通信系统 v2.3 特性展示}'; ...
+         '\fontsize{12}Rayleigh 信道 | 信道估计 | 软量化 | 向量化'}, ...
          'Interpreter', 'tex');
 
 % === Save figure ===

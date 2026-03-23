@@ -8,6 +8,7 @@ end
 
 branchInternal = struct();
 focusSnrDb = choose_focus_snr(routeCompare, frameworkCfg, "E");
+cleanConstellationSnrDb = choose_clean_constellation_snr(routeCompare, frameworkCfg, "E", focusSnrDb);
 
 detectorRoutes = get_route_catalog(frameworkCfg, "branch_detector");
 estimatorRoutes = get_route_catalog(frameworkCfg, "branch_estimator");
@@ -61,6 +62,12 @@ lmmseDebugRoute = estimatorRoutes(3);
 lmmseDebugRoute.captureDebug = true;
 branchInternal.csiLs = run_route_case(lsDebugRoute, focusSnrDb, frameworkCfg, "branch");
 branchInternal.csiLmmse = run_route_case(lmmseDebugRoute, focusSnrDb, frameworkCfg, "branch");
+branchInternal.constellationSnrThreshold = focusSnrDb;
+branchInternal.constellationSnrClean = cleanConstellationSnrDb;
+branchInternal.constellationLsThreshold = branchInternal.csiLs;
+branchInternal.constellationLmmseThreshold = branchInternal.csiLmmse;
+branchInternal.constellationLsClean = run_route_case(lsDebugRoute, cleanConstellationSnrDb, frameworkCfg, "branch");
+branchInternal.constellationLmmseClean = run_route_case(lmmseDebugRoute, cleanConstellationSnrDb, frameworkCfg, "branch");
 
 branchInternal.detectorMetricTable = build_route_metric_table(branchInternal.detector);
 branchInternal.estimatorMetricTable = build_route_metric_table(branchInternal.estimator);
@@ -110,6 +117,7 @@ summaryLines = {
     ""
     "- 推荐阅读顺序：先看检测器，再看估计器 BER/BLER/NMSE，再看 NMSE-BER 联动、编码对比，最后看组合热力图和 CSI 热图。"
     sprintf("- 组合热力图参考 SNR：`%g` dB", focusSnrDb)
+    sprintf("- 星座图快照 SNR：门限附近 `%.2f` dB，更高 SNR `%.2f` dB", focusSnrDb, cleanConstellationSnrDb)
     ""};
 write_text_file(fullfile(frameworkCfg.paths.auditDir, "branch_internal_summary.md"), summaryLines);
 end
@@ -135,6 +143,44 @@ if any(validMask)
     focusSnrDb = validSnr(bestIdx);
 else
     focusSnrDb = frameworkCfg.common.referenceSnrDb;
+end
+end
+
+function cleanSnrDb = choose_clean_constellation_snr(routeCompare, frameworkCfg, routeLabel, focusSnrDb)
+routeResults = routeCompare.routes;
+allLabels = string({routeResults.label});
+idx = find(allLabels == string(routeLabel), 1, 'first');
+if isempty(idx)
+    cleanSnrDb = focusSnrDb;
+    return;
+end
+
+routeData = routeResults(idx);
+snrVals = routeData.snrDb(:);
+berVals = routeData.ber(:);
+
+targetSnrDb = focusSnrDb + 4;
+candidateMask = snrVals >= targetSnrDb;
+if any(candidateMask)
+    candidateSnr = snrVals(candidateMask);
+    [~, bestIdx] = min(abs(candidateSnr - targetSnrDb));
+    cleanSnrDb = candidateSnr(bestIdx);
+    return;
+end
+
+positiveBerMask = snrVals > focusSnrDb & berVals > 0;
+if any(positiveBerMask)
+    candidateSnr = snrVals(positiveBerMask);
+    cleanSnrDb = candidateSnr(end);
+    return;
+end
+
+fallbackMask = snrVals > focusSnrDb;
+if any(fallbackMask)
+    candidateSnr = snrVals(fallbackMask);
+    cleanSnrDb = candidateSnr(1);
+else
+    cleanSnrDb = max(focusSnrDb, frameworkCfg.common.referenceSnrDb);
 end
 end
 

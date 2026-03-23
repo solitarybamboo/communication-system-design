@@ -176,6 +176,7 @@ meta.interleaverPattern = pattern;
 meta.codecMeta = codecMeta;
 meta.txGrid1 = txGrid1;
 meta.txGrid2 = txGrid2;
+meta.txSymbols = modSymbols;
 
 end
 
@@ -271,6 +272,7 @@ debugTrace.txGrid1 = txGrid1;
 debugTrace.txGrid2 = txGrid2;
 debugTrace.rxGrid1 = rxGrid1;
 debugTrace.rxGrid2 = rxGrid2;
+debugTrace.txSymbols = meta.txSymbols;
 debugTrace.preEqSymbols = rxGrid1(cfg.dataIdx, :);
 debugTrace.Htrue = Htrue;
 debugTrace.Hls = Hls;

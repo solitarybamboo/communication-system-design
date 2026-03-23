@@ -926,38 +926,114 @@ def load_constellation_debug_data() -> dict[str, np.ndarray] | None:
 
     mat = loadmat(mat_path, squeeze_me=True, struct_as_record=False)
     branch = mat.get("branchInternal")
-    if branch is None or not hasattr(branch, "csiLs") or not hasattr(branch, "csiLmmse"):
+    if branch is None:
         return None
 
-    ls_debug = branch.csiLs.debug
-    lmmse_debug = branch.csiLmmse.debug
-    if ls_debug is None or lmmse_debug is None:
-        return None
+    if hasattr(branch, "constellationLsThreshold") and hasattr(branch, "constellationLmmseThreshold"):
+        snapshots = [
+            ("constellationLsThreshold", "门限附近 LS", "#E76F51", getattr(branch, "constellationSnrThreshold", np.nan)),
+            ("constellationLmmseThreshold", "门限附近 二维 LMMSE", "#2A6F97", getattr(branch, "constellationSnrThreshold", np.nan)),
+            ("constellationLsClean", "更高 SNR 下 LS", "#F28E2B", getattr(branch, "constellationSnrClean", np.nan)),
+            ("constellationLmmseClean", "更高 SNR 下 二维 LMMSE", "#2A9D8F", getattr(branch, "constellationSnrClean", np.nan)),
+        ]
+        panels: list[dict[str, object]] = []
+        for field_name, label, color, snr_db in snapshots:
+            if not hasattr(branch, field_name):
+                continue
+            route_obj = getattr(branch, field_name)
+            if not hasattr(route_obj, "debug") or route_obj.debug is None:
+                continue
+            debug = route_obj.debug
+            if not hasattr(debug, "symHat"):
+                continue
+            tx_symbols = np.asarray(getattr(debug, "txSymbols", np.array([-1 + 0j, 1 + 0j], dtype=np.complex128))).reshape(-1)
+            panels.append(
+                {
+                    "symbols": np.asarray(debug.symHat).reshape(-1),
+                    "tx_symbols": tx_symbols,
+                    "title": label,
+                    "color": color,
+                    "snr_db": float(np.asarray(snr_db).reshape(-1)[0]) if np.size(snr_db) else np.nan,
+                }
+            )
+        if panels:
+            return {"mode": "snapshot_grid", "panels": panels}
 
-    return {
-        "Ideal": np.array([-1 + 0j, 1 + 0j], dtype=np.complex128),
-        "PreEq": np.asarray(ls_debug.preEqSymbols).reshape(-1),
-        "LS": np.asarray(ls_debug.symHat).reshape(-1),
-        "LMMSE2D": np.asarray(lmmse_debug.symHat).reshape(-1),
-    }
+    if hasattr(branch, "csiLs") and hasattr(branch, "csiLmmse"):
+        ls_debug = branch.csiLs.debug
+        lmmse_debug = branch.csiLmmse.debug
+        if ls_debug is None or lmmse_debug is None:
+            return None
+        return {
+            "mode": "legacy",
+            "panels": [
+                {
+                    "symbols": np.array([-1 + 0j, 1 + 0j], dtype=np.complex128),
+                    "tx_symbols": np.array([-1 + 0j, 1 + 0j], dtype=np.complex128),
+                    "title": "理想 BPSK 星座",
+                    "color": "#2A9D8F",
+                    "snr_db": np.nan,
+                },
+                {
+                    "symbols": np.asarray(ls_debug.preEqSymbols).reshape(-1),
+                    "tx_symbols": np.array([-1 + 0j, 1 + 0j], dtype=np.complex128),
+                    "title": "均衡前接收符号",
+                    "color": "#7C6A5B",
+                    "snr_db": float(getattr(ls_debug, "snr_dB", np.nan)),
+                },
+                {
+                    "symbols": np.asarray(ls_debug.symHat).reshape(-1),
+                    "tx_symbols": np.asarray(getattr(ls_debug, "txSymbols", np.array([-1 + 0j, 1 + 0j], dtype=np.complex128))).reshape(-1),
+                    "title": "LS 均衡后",
+                    "color": "#E76F51",
+                    "snr_db": float(getattr(ls_debug, "snr_dB", np.nan)),
+                },
+                {
+                    "symbols": np.asarray(lmmse_debug.symHat).reshape(-1),
+                    "tx_symbols": np.asarray(getattr(lmmse_debug, "txSymbols", np.array([-1 + 0j, 1 + 0j], dtype=np.complex128))).reshape(-1),
+                    "title": "二维 LMMSE + MMSE 后",
+                    "color": "#2A6F97",
+                    "snr_db": float(getattr(lmmse_debug, "snr_dB", np.nan)),
+                },
+            ],
+        }
+    return None
 
 
-def plot_constellation_cloud(ax: plt.Axes, symbols: np.ndarray, color: str, title: str) -> None:
+def plot_constellation_cloud(
+    ax: plt.Axes,
+    symbols: np.ndarray,
+    tx_symbols: np.ndarray,
+    color: str,
+    title: str,
+    *,
+    snr_db: float | None = None,
+    lim: float = 2.8,
+) -> None:
     ax.axhline(0.0, color="#CFCFCF", linewidth=1.0, zorder=0)
     ax.axvline(0.0, color="#CFCFCF", linewidth=1.0, zorder=0)
+    ax.scatter(
+        np.real(tx_symbols),
+        np.imag(tx_symbols),
+        s=120,
+        facecolors="none",
+        edgecolors="#2F2F2F",
+        linewidths=1.6,
+        zorder=4,
+    )
     ax.scatter(
         symbols.real,
         symbols.imag,
         s=18,
-        alpha=0.25,
+        alpha=0.24,
         color=color,
         linewidths=0,
     )
-    lim = np.nanpercentile(np.abs(np.concatenate([symbols.real, symbols.imag])), 99.5)
-    lim = max(lim, 1.2)
     ax.set_xlim(-lim, lim)
     ax.set_ylim(-lim, lim)
     ax.set_aspect("equal", adjustable="box")
+    if snr_db is not None and np.isfinite(snr_db):
+        title = f"{title}\nSNR = {snr_db:.2f} dB"
     ax.set_title(title, pad=10)
     ax.set_xlabel("同相 I")
     ax.set_ylabel("正交 Q")
@@ -970,26 +1046,35 @@ def plot_branch_constellation_story() -> Path | None:
         return None
 
     fig, axes = plt.subplots(2, 2, figsize=(11.4, 10.2))
-    panel_specs = [
-        ("Ideal", "#2A9D8F", "理想 BPSK 星座"),
-        ("PreEq", "#7C6A5B", "均衡前接收符号"),
-        ("LS", "#E76F51", "LS 均衡后"),
-        ("LMMSE2D", "#2A6F97", "二维 LMMSE + MMSE 后"),
-    ]
+    panels = data["panels"]
+    all_values = np.concatenate(
+        [
+            np.abs(np.concatenate([np.real(panel["symbols"]), np.imag(panel["symbols"])]))
+            for panel in panels
+        ]
+    )
+    lim = max(1.4, min(3.2, float(np.nanpercentile(all_values, 99.3))))
 
-    for ax, (key, color, title) in zip(axes.flat, panel_specs):
-        symbols = data[key]
-        plot_constellation_cloud(ax, symbols, color, title)
-        if key == "Ideal":
-            ax.scatter(symbols.real, symbols.imag, s=120, color=color, zorder=3)
-            ax.set_xlim(-1.6, 1.6)
-            ax.set_ylim(-1.2, 1.2)
+    for ax, panel in zip(axes.flat, panels):
+        plot_constellation_cloud(
+            ax,
+            np.asarray(panel["symbols"]),
+            np.asarray(panel["tx_symbols"]),
+            str(panel["color"]),
+            str(panel["title"]),
+            snr_db=float(panel["snr_db"]) if np.isfinite(panel["snr_db"]) else None,
+            lim=lim,
+        )
 
     fig.suptitle("Constellation Evolution", y=0.98, fontsize=20, fontweight="bold")
+    if data.get("mode") == "snapshot_grid":
+        note = "这组图只展示检测后符号：上排看门限附近，下排看更高 SNR，可直接比较 LS 与二维 LMMSE 的聚类效果。"
+    else:
+        note = "当前结果仍是旧快照：它更适合展示恢复过程，不适合作为严格的收敛证据。"
     fig.text(
         0.5,
         0.015,
-        "从左上到右下可以看到点云逐渐收敛，说明估计与检测链路在逐步恢复理想 BPSK 星座。",
+        note,
         ha="center",
         fontsize=11.5,
         color="#555555",

@@ -1,0 +1,6 @@
+PlotName,GroupName,PNG,PDF
+"estimation_nmse_curve","channel_est_compare","D:\data\communication\大三下\通信系统仿真\results\presentation_est_smoke\figures\estimation_nmse_curve.png","D:\data\communication\大三下\通信系统仿真\results\presentation_est_smoke\figures\estimation_nmse_curve.pdf"
+"estimation_ber_curve","channel_est_compare","D:\data\communication\大三下\通信系统仿真\results\presentation_est_smoke\figures\estimation_ber_curve.png","D:\data\communication\大三下\通信系统仿真\results\presentation_est_smoke\figures\estimation_ber_curve.pdf"
+"estimation_bler_curve","channel_est_compare","D:\data\communication\大三下\通信系统仿真\results\presentation_est_smoke\figures\estimation_bler_curve.png","D:\data\communication\大三下\通信系统仿真\results\presentation_est_smoke\figures\estimation_bler_curve.pdf"
+"estimation_nmse_dumbbell","channel_est_compare","D:\data\communication\大三下\通信系统仿真\results\presentation_est_smoke\figures\estimation_nmse_dumbbell.png","D:\data\communication\大三下\通信系统仿真\results\presentation_est_smoke\figures\estimation_nmse_dumbbell.pdf"
+"channel_heatmap_panel","channel_est_compare","D:\data\communication\大三下\通信系统仿真\results\presentation_est_smoke\figures\channel_heatmap_panel.png","D:\data\communication\大三下\通信系统仿真\results\presentation_est_smoke\figures\channel_heatmap_panel.pdf"

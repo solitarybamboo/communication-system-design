@@ -1,0 +1,5 @@
+PlotName,GroupName,PNG,PDF
+"stage_ber_waterfall","stage_evolution","D:\data\communication\大三下\通信系统仿真\results\presentation_stage_fix\figures\stage_ber_waterfall.png","D:\data\communication\大三下\通信系统仿真\results\presentation_stage_fix\figures\stage_ber_waterfall.pdf"
+"stage_gain_bar","stage_evolution","D:\data\communication\大三下\通信系统仿真\results\presentation_stage_fix\figures\stage_gain_bar.png","D:\data\communication\大三下\通信系统仿真\results\presentation_stage_fix\figures\stage_gain_bar.pdf"
+"module_lollipop","stage_evolution","D:\data\communication\大三下\通信系统仿真\results\presentation_stage_fix\figures\module_lollipop.png","D:\data\communication\大三下\通信系统仿真\results\presentation_stage_fix\figures\module_lollipop.pdf"
+"stage_waterfall_gain","stage_evolution","D:\data\communication\大三下\通信系统仿真\results\presentation_stage_fix\figures\stage_waterfall_gain.png","D:\data\communication\大三下\通信系统仿真\results\presentation_stage_fix\figures\stage_waterfall_gain.pdf"

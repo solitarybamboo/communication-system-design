@@ -1,0 +1,8 @@
+Category,Item,Value,Note
+Stage evolution,Final gain vs Stage 1 (dB),7.46022240390595,Target BER 1e-02
+Coding,NR-LDPC gain vs Uncoded (dB),9.02748932928471,Preferred BER target
+Detector,MMSE BER reduction (%),0,LMMSE2D @ 0 dB
+Channel estimation,LMMSE2D NMSE drop (%),52.0186845767747,Compared with LS at 5 dB
+Complexity,Final runtime ratio,9.38064990861523,Compared with Baseline Uncoded
+Complexity,Final performance gain (dB),5.91401003821398,Compared with Baseline Uncoded
+Robustness,Best pilot density at lowest SNR,0.25,Based on minimum NMSE

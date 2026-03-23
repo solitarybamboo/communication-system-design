@@ -1,0 +1,3 @@
+Stage,Routes,Theme,Interpretation,PreferredComparisons
+阶段一,A/B/C,理想基线演进,AWGN/理想 CSI/简化接收链，适合证明编码与软判决增益,"A->B, B->C"
+阶段二,D/E,真实工程链演进,频率选择性信道/导频开销/CSI 估计/完整接收链，适合证明工程增强,"D->E"

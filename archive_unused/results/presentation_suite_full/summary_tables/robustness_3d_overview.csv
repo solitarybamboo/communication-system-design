@@ -1,0 +1,118 @@
+Scenario,Parameter,Value,SNR_dB,BER,BLER,NMSE
+Pilot density sweep,PilotDensity,0.5,0,0,0,0.122814690322324
+Pilot density sweep,PilotDensity,0.5,1,0,0,0.119767555136097
+Pilot density sweep,PilotDensity,0.5,2,0,0,0.110684866306708
+Pilot density sweep,PilotDensity,0.5,3,0,0,0.109529356298106
+Pilot density sweep,PilotDensity,0.5,4,0,0,0.105772678848714
+Pilot density sweep,PilotDensity,0.5,5,0,0,0.101463655190913
+Pilot density sweep,PilotDensity,0.5,6,0,0,0.104431871571274
+Pilot density sweep,PilotDensity,0.5,7,0,0,0.0907068904252452
+Pilot density sweep,PilotDensity,0.5,8,0,0,0.0878627679083081
+Pilot density sweep,PilotDensity,0.5,9,0,0,0.0800582139235726
+Pilot density sweep,PilotDensity,0.5,10,0,0,0.0909945288746233
+Pilot density sweep,PilotDensity,0.5,11,0,0,0.0905248753033242
+Pilot density sweep,PilotDensity,0.5,12,0,0,0.089663563522786
+Pilot density sweep,PilotDensity,0.25,0,0,0,0.127168211539192
+Pilot density sweep,PilotDensity,0.25,1,0,0,0.12341843755474
+Pilot density sweep,PilotDensity,0.25,2,0,0,0.115693688940023
+Pilot density sweep,PilotDensity,0.25,3,0,0,0.121923136808372
+Pilot density sweep,PilotDensity,0.25,4,0,0,0.100554072395042
+Pilot density sweep,PilotDensity,0.25,5,0,0,0.104824675611326
+Pilot density sweep,PilotDensity,0.25,6,0,0,0.0943067336341403
+Pilot density sweep,PilotDensity,0.25,7,0,0,0.0881099119841945
+Pilot density sweep,PilotDensity,0.25,8,0,0,0.0840044435228021
+Pilot density sweep,PilotDensity,0.25,9,0,0,0.0826520791355479
+Pilot density sweep,PilotDensity,0.25,10,0,0,0.0915160030004227
+Pilot density sweep,PilotDensity,0.25,11,0,0,0.0855928604544942
+Pilot density sweep,PilotDensity,0.25,12,0,0,0.0878960440782754
+Pilot density sweep,PilotDensity,0.166666666666667,0,0,0,0.147009300906692
+Pilot density sweep,PilotDensity,0.166666666666667,1,0,0,0.135842907409309
+Pilot density sweep,PilotDensity,0.166666666666667,2,0,0,0.116328829138481
+Pilot density sweep,PilotDensity,0.166666666666667,3,0,0,0.111223523574256
+Pilot density sweep,PilotDensity,0.166666666666667,4,0,0,0.126017415081393
+Pilot density sweep,PilotDensity,0.166666666666667,5,0,0,0.103556339648668
+Pilot density sweep,PilotDensity,0.166666666666667,6,0,0,0.112954217438769
+Pilot density sweep,PilotDensity,0.166666666666667,7,0,0,0.094490972850594
+Pilot density sweep,PilotDensity,0.166666666666667,8,0,0,0.0973489521455342
+Pilot density sweep,PilotDensity,0.166666666666667,9,0,0,0.0829067747118657
+Pilot density sweep,PilotDensity,0.166666666666667,10,0,0,0.0825805425555432
+Pilot density sweep,PilotDensity,0.166666666666667,11,0,0,0.0899657277167482
+Pilot density sweep,PilotDensity,0.166666666666667,12,0,0,0.0936476684034648
+Pilot density sweep,PilotDensity,0.125,0,0,0,0.17632514488794
+Pilot density sweep,PilotDensity,0.125,1,0,0,0.190888016299843
+Pilot density sweep,PilotDensity,0.125,2,0,0,0.140144841141861
+Pilot density sweep,PilotDensity,0.125,3,0,0,0.146280415469589
+Pilot density sweep,PilotDensity,0.125,4,0,0,0.144651402676975
+Pilot density sweep,PilotDensity,0.125,5,0,0,0.12389569291942
+Pilot density sweep,PilotDensity,0.125,6,0,0,0.111106877657365
+Pilot density sweep,PilotDensity,0.125,7,0,0,0.113634149478352
+Pilot density sweep,PilotDensity,0.125,8,0,0,0.102067871909877
+Pilot density sweep,PilotDensity,0.125,9,0,0,0.0974209873591359
+Pilot density sweep,PilotDensity,0.125,10,0,0,0.12185872309377
+Pilot density sweep,PilotDensity,0.125,11,0,0,0.0915078280260806
+Pilot density sweep,PilotDensity,0.125,12,0,0,0.0853512149521789
+Doppler sweep,NormalizedDoppler,0.000648596851774184,0,0,0,0.108839225846574
+Doppler sweep,NormalizedDoppler,0.000648596851774184,1,0,0,0.104882938635642
+Doppler sweep,NormalizedDoppler,0.000648596851774184,2,0,0,0.110263444404928
+Doppler sweep,NormalizedDoppler,0.000648596851774184,3,0,0,0.0864031598610513
+Doppler sweep,NormalizedDoppler,0.000648596851774184,4,0,0,0.0977963653132816
+Doppler sweep,NormalizedDoppler,0.000648596851774184,5,0,0,0.0956480397688236
+Doppler sweep,NormalizedDoppler,0.000648596851774184,6,0,0,0.0929114167900615
+Doppler sweep,NormalizedDoppler,0.000648596851774184,7,0,0,0.086707848873905
+Doppler sweep,NormalizedDoppler,0.000648596851774184,8,0,0,0.0834715678468582
+Doppler sweep,NormalizedDoppler,0.000648596851774184,9,0,0,0.0917262074400023
+Doppler sweep,NormalizedDoppler,0.000648596851774184,10,0,0,0.0728747231968258
+Doppler sweep,NormalizedDoppler,0.000648596851774184,11,0,0,0.0837970810647264
+Doppler sweep,NormalizedDoppler,0.000648596851774184,12,0,0,0.0872977360108693
+Doppler sweep,NormalizedDoppler,0.00324298425887092,0,0,0,0.119557828880581
+Doppler sweep,NormalizedDoppler,0.00324298425887092,1,0,0,0.122166230360137
+Doppler sweep,NormalizedDoppler,0.00324298425887092,2,0,0,0.128926984038835
+Doppler sweep,NormalizedDoppler,0.00324298425887092,3,0,0,0.122996959347513
+Doppler sweep,NormalizedDoppler,0.00324298425887092,4,0,0,0.0985841881460837
+Doppler sweep,NormalizedDoppler,0.00324298425887092,5,0,0,0.0980423598995287
+Doppler sweep,NormalizedDoppler,0.00324298425887092,6,0,0,0.0927591228598978
+Doppler sweep,NormalizedDoppler,0.00324298425887092,7,0,0,0.103622560790711
+Doppler sweep,NormalizedDoppler,0.00324298425887092,8,0,0,0.0896709167344023
+Doppler sweep,NormalizedDoppler,0.00324298425887092,9,0,0,0.0891032408088822
+Doppler sweep,NormalizedDoppler,0.00324298425887092,10,0,0,0.0801582898089902
+Doppler sweep,NormalizedDoppler,0.00324298425887092,11,0,0,0.0758316285509609
+Doppler sweep,NormalizedDoppler,0.00324298425887092,12,0,0,0.0761142260529509
+Doppler sweep,NormalizedDoppler,0.00648596851774185,0,0,0,0.127687047472096
+Doppler sweep,NormalizedDoppler,0.00648596851774185,1,0,0,0.118179786695688
+Doppler sweep,NormalizedDoppler,0.00648596851774185,2,0,0,0.115083032385799
+Doppler sweep,NormalizedDoppler,0.00648596851774185,3,0,0,0.0983258680534187
+Doppler sweep,NormalizedDoppler,0.00648596851774185,4,0,0,0.102801149389953
+Doppler sweep,NormalizedDoppler,0.00648596851774185,5,0,0,0.107544197221339
+Doppler sweep,NormalizedDoppler,0.00648596851774185,6,0,0,0.0943914246103392
+Doppler sweep,NormalizedDoppler,0.00648596851774185,7,0,0,0.0978790097399926
+Doppler sweep,NormalizedDoppler,0.00648596851774185,8,0,0,0.0928502446831877
+Doppler sweep,NormalizedDoppler,0.00648596851774185,9,0,0,0.0793846670377591
+Doppler sweep,NormalizedDoppler,0.00648596851774185,10,0,0,0.090939998394863
+Doppler sweep,NormalizedDoppler,0.00648596851774185,11,0,0,0.0904544064099981
+Doppler sweep,NormalizedDoppler,0.00648596851774185,12,0,0,0.0768597566820987
+Doppler sweep,NormalizedDoppler,0.0129719370354837,0,0,0,0.1479376947864
+Doppler sweep,NormalizedDoppler,0.0129719370354837,1,0,0,0.135902695017219
+Doppler sweep,NormalizedDoppler,0.0129719370354837,2,0,0,0.122443103279425
+Doppler sweep,NormalizedDoppler,0.0129719370354837,3,0,0,0.11202292333999
+Doppler sweep,NormalizedDoppler,0.0129719370354837,4,0,0,0.128462941314606
+Doppler sweep,NormalizedDoppler,0.0129719370354837,5,0,0,0.114925802636168
+Doppler sweep,NormalizedDoppler,0.0129719370354837,6,0,0,0.110072506401301
+Doppler sweep,NormalizedDoppler,0.0129719370354837,7,0,0,0.0921561369683374
+Doppler sweep,NormalizedDoppler,0.0129719370354837,8,0,0,0.0943553393959932
+Doppler sweep,NormalizedDoppler,0.0129719370354837,9,0,0,0.0978501599611878
+Doppler sweep,NormalizedDoppler,0.0129719370354837,10,0,0,0.0793706033765163
+Doppler sweep,NormalizedDoppler,0.0129719370354837,11,0,0,0.0848338852628224
+Doppler sweep,NormalizedDoppler,0.0129719370354837,12,0,0,0.0856412558096145
+Doppler sweep,NormalizedDoppler,0.0259438740709674,0,0,0,0.150214017025026
+Doppler sweep,NormalizedDoppler,0.0259438740709674,1,0,0,0.146451094151156
+Doppler sweep,NormalizedDoppler,0.0259438740709674,2,0,0,0.141604744383452
+Doppler sweep,NormalizedDoppler,0.0259438740709674,3,0,0,0.133645414538514
+Doppler sweep,NormalizedDoppler,0.0259438740709674,4,0,0,0.120361769178346
+Doppler sweep,NormalizedDoppler,0.0259438740709674,5,0,0,0.119518070938
+Doppler sweep,NormalizedDoppler,0.0259438740709674,6,0,0,0.1054169704971
+Doppler sweep,NormalizedDoppler,0.0259438740709674,7,0,0,0.111521854047633
+Doppler sweep,NormalizedDoppler,0.0259438740709674,8,0,0,0.115596853307985
+Doppler sweep,NormalizedDoppler,0.0259438740709674,9,0,0,0.099305574444643
+Doppler sweep,NormalizedDoppler,0.0259438740709674,10,0,0,0.0994982797362663
+Doppler sweep,NormalizedDoppler,0.0259438740709674,11,0,0,0.0964335718807589
+Doppler sweep,NormalizedDoppler,0.0259438740709674,12,0,0,0.0892531665606565

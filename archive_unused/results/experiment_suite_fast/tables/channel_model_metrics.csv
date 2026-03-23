@@ -1,0 +1,34 @@
+GroupName,CaseKey,CaseLabel,SNR_dB,BER,BLER,NMSE,Frames,RuntimeSec,Codec,CsiMode,Detector,ChannelModel
+channel_model,awgn,AWGN,-8,0.509672619047619,1,4.16098070920631,4,0.052528,conv,ls,mmse,awgn
+channel_model,awgn,AWGN,-6,0.520089285714286,1,2.7951016263599,4,0.0427811,conv,ls,mmse,awgn
+channel_model,awgn,AWGN,-4,0.417410714285714,1,1.70144133439679,4,0.0450225,conv,ls,mmse,awgn
+channel_model,awgn,AWGN,-2,0.0803571428571429,1,1.12067713826496,4,0.0436226,conv,ls,mmse,awgn
+channel_model,awgn,AWGN,0,0.00446428571428571,0.375,0.719059026805787,8,0.0907391,conv,ls,mmse,awgn
+channel_model,awgn,AWGN,2,0,0,0.449320166176205,8,0.0912063,conv,ls,mmse,awgn
+channel_model,awgn,AWGN,4,0,0,0.279083806786357,8,0.1041428,conv,ls,mmse,awgn
+channel_model,awgn,AWGN,6,0,0,0.182522539031992,8,0.0875911,conv,ls,mmse,awgn
+channel_model,awgn,AWGN,8,0,0,0.1100529961949,8,0.0883309,conv,ls,mmse,awgn
+channel_model,awgn,AWGN,10,0,0,0.069624530914972,8,0.0871398,conv,ls,mmse,awgn
+channel_model,awgn,AWGN,12,0,0,0.0432727614664242,8,0.0980955,conv,ls,mmse,awgn
+channel_model,flat_rayleigh,平坦 Rayleigh,-8,0.509672619047619,1,4.09500788333036,4,0.0504823,conv,ls,mmse,flat-rayleigh
+channel_model,flat_rayleigh,平坦 Rayleigh,-6,0.46577380952381,1,2.89198435161807,4,0.0432851,conv,ls,mmse,flat-rayleigh
+channel_model,flat_rayleigh,平坦 Rayleigh,-4,0.462797619047619,1,1.69422794403528,4,0.0485107,conv,ls,mmse,flat-rayleigh
+channel_model,flat_rayleigh,平坦 Rayleigh,-2,0.125744047619048,1,1.12867168515144,4,0.0460871,conv,ls,mmse,flat-rayleigh
+channel_model,flat_rayleigh,平坦 Rayleigh,0,0.00223214285714286,0.125,0.702516395111039,8,0.0919521,conv,ls,mmse,flat-rayleigh
+channel_model,flat_rayleigh,平坦 Rayleigh,2,0,0,0.454483347658018,8,0.0857633,conv,ls,mmse,flat-rayleigh
+channel_model,flat_rayleigh,平坦 Rayleigh,4,0,0,0.276873059266785,8,0.0893294,conv,ls,mmse,flat-rayleigh
+channel_model,flat_rayleigh,平坦 Rayleigh,6,0,0,0.185431141913649,8,0.088663,conv,ls,mmse,flat-rayleigh
+channel_model,flat_rayleigh,平坦 Rayleigh,8,0,0,0.109625126564116,8,0.0939997,conv,ls,mmse,flat-rayleigh
+channel_model,flat_rayleigh,平坦 Rayleigh,10,0,0,0.071596265191204,8,0.0914718,conv,ls,mmse,flat-rayleigh
+channel_model,flat_rayleigh,平坦 Rayleigh,12,0,0,0.0429269227166333,8,0.0891693,conv,ls,mmse,flat-rayleigh
+channel_model,freq_selective_tdl,频率选择性多径 Rayleigh/TDL-C,-8,0.479910714285714,1,4.072896536394,4,0.1731728,conv,ls,mmse,tdl
+channel_model,freq_selective_tdl,频率选择性多径 Rayleigh/TDL-C,-6,0.514880952380952,1,2.81827163352437,4,0.1751445,conv,ls,mmse,tdl
+channel_model,freq_selective_tdl,频率选择性多径 Rayleigh/TDL-C,-4,0.412202380952381,1,1.705906418737,4,0.1757816,conv,ls,mmse,tdl
+channel_model,freq_selective_tdl,频率选择性多径 Rayleigh/TDL-C,-2,0.109375,1,1.12397120912728,4,0.1903916,conv,ls,mmse,tdl
+channel_model,freq_selective_tdl,频率选择性多径 Rayleigh/TDL-C,0,0.00186011904761905,0.125,0.723301601460666,8,0.355065,conv,ls,mmse,tdl
+channel_model,freq_selective_tdl,频率选择性多径 Rayleigh/TDL-C,2,0,0,0.451970534570512,8,0.3867024,conv,ls,mmse,tdl
+channel_model,freq_selective_tdl,频率选择性多径 Rayleigh/TDL-C,4,0,0,0.282445837068325,8,0.3553551,conv,ls,mmse,tdl
+channel_model,freq_selective_tdl,频率选择性多径 Rayleigh/TDL-C,6,0,0,0.185911761313827,8,0.3508035,conv,ls,mmse,tdl
+channel_model,freq_selective_tdl,频率选择性多径 Rayleigh/TDL-C,8,0,0,0.112381525299972,8,0.3478729,conv,ls,mmse,tdl
+channel_model,freq_selective_tdl,频率选择性多径 Rayleigh/TDL-C,10,0,0,0.0738829118398473,8,0.3537964,conv,ls,mmse,tdl
+channel_model,freq_selective_tdl,频率选择性多径 Rayleigh/TDL-C,12,0,0,0.0454021812229947,8,0.3538805,conv,ls,mmse,tdl

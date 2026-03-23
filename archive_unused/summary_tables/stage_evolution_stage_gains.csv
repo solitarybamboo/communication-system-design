@@ -1,0 +1,9 @@
+FromStage,ToStage,ModuleName,TargetBER,PreviousRequiredSNR_dB,CurrentRequiredSNR_dB,AdjacentGain_dB,BaselineGain_dB
+Stage 1: Uncoded OFDM + Alamouti,Stage 2: Conv + Hard,Convolutional coding,0.01,1.33046780998023,-2.06777487306714,3.39824268304737,3.39824268304737
+Stage 1: Uncoded OFDM + Alamouti,Stage 2: Conv + Hard,Convolutional coding,0.001,3.67553722027344,-1.06860112687436,4.7441383471478,4.7441383471478
+Stage 2: Conv + Hard,Stage 3: Conv + Soft,Soft-decision decoding,0.01,-2.06777487306714,-4.2034139251809,2.13563905211376,5.53388173516113
+Stage 2: Conv + Hard,Stage 3: Conv + Soft,Soft-decision decoding,0.001,-1.06860112687436,-2.96269843230722,1.89409730543286,6.63823565258066
+Stage 3: Conv + Soft,Stage 4: Full Receiver Chain,Full receiver chain,0.01,-4.2034139251809,-0.329767576045139,-3.87364634913576,1.66023538602537
+Stage 3: Conv + Soft,Stage 4: Full Receiver Chain,Full receiver chain,0.001,-2.96269843230722,0.506166140339225,-3.46886457264644,3.16937107993421
+Stage 4: Full Receiver Chain,Stage 5: Final Enhanced,LMMSE2D + NR-LDPC,0.01,-0.329767576045139,-2.96388722113015,2.63411964508501,4.29435503111038
+Stage 4: Full Receiver Chain,Stage 5: Final Enhanced,LMMSE2D + NR-LDPC,0.001,0.506166140339225,-2.86749849901713,3.37366463935636,6.54303571929057

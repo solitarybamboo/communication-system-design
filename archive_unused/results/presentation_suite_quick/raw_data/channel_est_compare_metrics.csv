@@ -1,0 +1,22 @@
+GroupName,CaseKey,CaseLabel,SNR_dB,BER,BLER,NMSE,Frames,RuntimeSec,Codec,CsiMode,Detector,ChannelModel
+channel_est_compare,ideal_csi,Ideal CSI,0,0,0,0,8,0.4080088,conv,ideal,mmse,tdl
+channel_est_compare,ideal_csi,Ideal CSI,2,0,0,0,8,0.3652232,conv,ideal,mmse,tdl
+channel_est_compare,ideal_csi,Ideal CSI,4,0,0,0,8,0.3489111,conv,ideal,mmse,tdl
+channel_est_compare,ideal_csi,Ideal CSI,6,0,0,0,8,0.3711288,conv,ideal,mmse,tdl
+channel_est_compare,ideal_csi,Ideal CSI,8,0,0,0,8,0.4201449,conv,ideal,mmse,tdl
+channel_est_compare,ideal_csi,Ideal CSI,10,0,0,0,8,0.410824,conv,ideal,mmse,tdl
+channel_est_compare,ideal_csi,Ideal CSI,12,0,0,0,8,0.3863058,conv,ideal,mmse,tdl
+channel_est_compare,ls,LS,0,0.00297619047619048,0.25,0.729741835169309,8,0.4317615,conv,ls,mmse,tdl
+channel_est_compare,ls,LS,2,0,0,0.461475792709938,8,0.4345216,conv,ls,mmse,tdl
+channel_est_compare,ls,LS,4,0,0,0.291603893860949,8,0.3897712,conv,ls,mmse,tdl
+channel_est_compare,ls,LS,6,0,0,0.183970703816183,8,0.4802586,conv,ls,mmse,tdl
+channel_est_compare,ls,LS,8,0,0,0.116121847015122,8,0.4580419,conv,ls,mmse,tdl
+channel_est_compare,ls,LS,10,0,0,0.0755366811734474,8,0.4611005,conv,ls,mmse,tdl
+channel_est_compare,ls,LS,12,0,0,0.0466507463167065,8,0.4228948,conv,ls,mmse,tdl
+channel_est_compare,lmmse2d,LMMSE2D,0,0,0,0.132452554972499,8,0.4215387,conv,lmmse2d,mmse,tdl
+channel_est_compare,lmmse2d,LMMSE2D,2,0,0,0.127651689827301,8,0.4634982,conv,lmmse2d,mmse,tdl
+channel_est_compare,lmmse2d,LMMSE2D,4,0,0,0.124279151598355,8,0.4801787,conv,lmmse2d,mmse,tdl
+channel_est_compare,lmmse2d,LMMSE2D,6,0,0,0.0993774867236437,8,0.4349914,conv,lmmse2d,mmse,tdl
+channel_est_compare,lmmse2d,LMMSE2D,8,0,0,0.0955091516745923,8,0.445239,conv,lmmse2d,mmse,tdl
+channel_est_compare,lmmse2d,LMMSE2D,10,0,0,0.0796958206274383,8,0.4072763,conv,lmmse2d,mmse,tdl
+channel_est_compare,lmmse2d,LMMSE2D,12,0,0,0.083273049010072,8,0.3955691,conv,lmmse2d,mmse,tdl

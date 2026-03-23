@@ -1,0 +1,7 @@
+CaseKey,CaseLabel,TargetBER,RequiredSNR_dB,ReachedInSweep
+ideal_csi,Ideal CSI,0.01,0,1
+ideal_csi,Ideal CSI,0.001,0,1
+ls,LS,0.01,0,1
+ls,LS,0.001,0.626402755683469,1
+lmmse2d,LMMSE2D,0.01,0,1
+lmmse2d,LMMSE2D,0.001,0,1

@@ -1,0 +1,10 @@
+PlotName,GroupName,PNG,PDF
+"stage_ber_waterfall","stage_evolution","D:\data\communication\大三下\通信系统仿真\results\presentation_quick_check\figures\stage_ber_waterfall.png","D:\data\communication\大三下\通信系统仿真\results\presentation_quick_check\figures\stage_ber_waterfall.pdf"
+"stage_gain_bar","stage_evolution","D:\data\communication\大三下\通信系统仿真\results\presentation_quick_check\figures\stage_gain_bar.png","D:\data\communication\大三下\通信系统仿真\results\presentation_quick_check\figures\stage_gain_bar.pdf"
+"module_lollipop","stage_evolution","D:\data\communication\大三下\通信系统仿真\results\presentation_quick_check\figures\module_lollipop.png","D:\data\communication\大三下\通信系统仿真\results\presentation_quick_check\figures\module_lollipop.pdf"
+"stage_waterfall_gain","stage_evolution","D:\data\communication\大三下\通信系统仿真\results\presentation_quick_check\figures\stage_waterfall_gain.png","D:\data\communication\大三下\通信系统仿真\results\presentation_quick_check\figures\stage_waterfall_gain.pdf"
+"stage_route_map","stage_evolution","D:\data\communication\大三下\通信系统仿真\results\presentation_quick_check\figures\stage_route_map.png","D:\data\communication\大三下\通信系统仿真\results\presentation_quick_check\figures\stage_route_map.pdf"
+"stage_sankey","stage_evolution","D:\data\communication\大三下\通信系统仿真\results\presentation_quick_check\figures\stage_sankey.png","D:\data\communication\大三下\通信系统仿真\results\presentation_quick_check\figures\stage_sankey.pdf"
+"stage_radar","stage_evolution","D:\data\communication\大三下\通信系统仿真\results\presentation_quick_check\figures\stage_radar.png","D:\data\communication\大三下\通信系统仿真\results\presentation_quick_check\figures\stage_radar.pdf"
+"coding_ber_curve","coding_compare","D:\data\communication\大三下\通信系统仿真\results\presentation_quick_check\figures\coding_ber_curve.png","D:\data\communication\大三下\通信系统仿真\results\presentation_quick_check\figures\coding_ber_curve.pdf"
+"coding_bler_curve","coding_compare","D:\data\communication\大三下\通信系统仿真\results\presentation_quick_check\figures\coding_bler_curve.png","D:\data\communication\大三下\通信系统仿真\results\presentation_quick_check\figures\coding_bler_curve.pdf"

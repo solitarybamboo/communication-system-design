@@ -1,0 +1,10 @@
+cfg = default_sim_config();
+cfg.maxFrames = 12;
+cfg.minErrorBits = 60;
+cfg.minBlockErrors = 4;
+ideal = struct('name','NRLDPC-Ideal-MMSE','codec','nrldpc','coded',true,'interleaved',true,'soft',true,'csiMode','ideal','detector','mmse','llrMode','maxlog');
+ls = struct('name','NRLDPC-LS-MMSE','codec','nrldpc','coded',true,'interleaved',true,'soft',true,'csiMode','ls','detector','mmse','llrMode','maxlog');
+rIdeal = sim_mimo_stbc_ofdm(cfg,4,ideal);
+rLs = sim_mimo_stbc_ofdm(cfg,4,ls);
+disp(rIdeal);
+disp(rLs);

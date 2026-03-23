@@ -1,0 +1,28 @@
+GroupName,CaseKey,CaseLabel,SNR_dB,BER,BLER,NMSE,Frames,RuntimeSec,Codec,CsiMode,Detector,ChannelModel
+estimation,ideal_csi,Ideal CSI,-6,0.229166666666667,1,0,4,0.195457,conv,ideal,mmse,tdl
+estimation,ideal_csi,Ideal CSI,-4,0.00595238095238095,0.25,0,8,0.4188937,conv,ideal,mmse,tdl
+estimation,ideal_csi,Ideal CSI,-2,0,0,0,8,0.4230096,conv,ideal,mmse,tdl
+estimation,ideal_csi,Ideal CSI,0,0,0,0,8,0.4368718,conv,ideal,mmse,tdl
+estimation,ideal_csi,Ideal CSI,2,0,0,0,8,0.4870869,conv,ideal,mmse,tdl
+estimation,ideal_csi,Ideal CSI,4,0,0,0,8,0.4195061,conv,ideal,mmse,tdl
+estimation,ideal_csi,Ideal CSI,6,0,0,0,8,0.3603953,conv,ideal,mmse,tdl
+estimation,ideal_csi,Ideal CSI,8,0,0,0,8,0.3618491,conv,ideal,mmse,tdl
+estimation,ideal_csi,Ideal CSI,10,0,0,0,8,0.3229514,conv,ideal,mmse,tdl
+estimation,ls,LS,-6,0.491071428571429,1,2.57085994579087,4,0.1701917,conv,ls,mmse,tdl
+estimation,ls,LS,-4,0.431547619047619,1,1.77855952285128,4,0.1900636,conv,ls,mmse,tdl
+estimation,ls,LS,-2,0.130208333333333,1,1.07717532237006,4,0.1824967,conv,ls,mmse,tdl
+estimation,ls,LS,0,0.00186011904761905,0.125,0.711071901062397,8,0.3546016,conv,ls,mmse,tdl
+estimation,ls,LS,2,0,0,0.457018910287339,8,0.3440978,conv,ls,mmse,tdl
+estimation,ls,LS,4,0,0,0.286163923512574,8,0.3634902,conv,ls,mmse,tdl
+estimation,ls,LS,6,0,0,0.179079286896483,8,0.3657867,conv,ls,mmse,tdl
+estimation,ls,LS,8,0,0,0.118302704785791,8,0.3470064,conv,ls,mmse,tdl
+estimation,ls,LS,10,0,0,0.0717196346116885,8,0.3570632,conv,ls,mmse,tdl
+estimation,lmmse2d,LMMSE2D,-6,0.259672619047619,1,0.154038715409406,4,0.1752614,conv,lmmse2d,mmse,tdl
+estimation,lmmse2d,LMMSE2D,-4,0.113839285714286,1,0.190175330713327,4,0.1720827,conv,lmmse2d,mmse,tdl
+estimation,lmmse2d,LMMSE2D,-2,0.00037202380952381,0.125,0.138213242302007,8,0.3638048,conv,lmmse2d,mmse,tdl
+estimation,lmmse2d,LMMSE2D,0,0,0,0.131398856403659,8,0.3814014,conv,lmmse2d,mmse,tdl
+estimation,lmmse2d,LMMSE2D,2,0,0,0.132302060853939,8,0.3797092,conv,lmmse2d,mmse,tdl
+estimation,lmmse2d,LMMSE2D,4,0,0,0.111406665651937,8,0.364075,conv,lmmse2d,mmse,tdl
+estimation,lmmse2d,LMMSE2D,6,0,0,0.112974104319858,8,0.3560759,conv,lmmse2d,mmse,tdl
+estimation,lmmse2d,LMMSE2D,8,0,0,0.122302328858984,8,0.3491992,conv,lmmse2d,mmse,tdl
+estimation,lmmse2d,LMMSE2D,10,0,0,0.0916519019483519,8,0.362627,conv,lmmse2d,mmse,tdl

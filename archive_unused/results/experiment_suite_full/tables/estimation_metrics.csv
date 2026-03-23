@@ -1,0 +1,58 @@
+GroupName,CaseKey,CaseLabel,SNR_dB,BER,BLER,NMSE,Frames,RuntimeSec,Codec,CsiMode,Detector,ChannelModel
+estimation,ideal_csi,Ideal CSI,-8,0.422991071428571,1,0,8,0.3094238,conv,ideal,mmse,tdl
+estimation,ideal_csi,Ideal CSI,-7,0.375,1,0,8,0.3241503,conv,ideal,mmse,tdl
+estimation,ideal_csi,Ideal CSI,-6,0.209449404761905,1,0,8,0.3182707,conv,ideal,mmse,tdl
+estimation,ideal_csi,Ideal CSI,-5,0.0690476190476191,0.8,0,10,0.3938087,conv,ideal,mmse,tdl
+estimation,ideal_csi,Ideal CSI,-4,0.0198767006802721,0.464285714285714,0,28,1.135805,conv,ideal,mmse,tdl
+estimation,ideal_csi,Ideal CSI,-3,0.00191326530612245,0.107142857142857,0,28,1.0884763,conv,ideal,mmse,tdl
+estimation,ideal_csi,Ideal CSI,-2,0.000318877551020408,0.0714285714285714,0,28,1.0944689,conv,ideal,mmse,tdl
+estimation,ideal_csi,Ideal CSI,-1,0,0,0,28,1.0873146,conv,ideal,mmse,tdl
+estimation,ideal_csi,Ideal CSI,0,0,0,0,28,1.0815126,conv,ideal,mmse,tdl
+estimation,ideal_csi,Ideal CSI,1,0,0,0,28,1.0996889,conv,ideal,mmse,tdl
+estimation,ideal_csi,Ideal CSI,2,0,0,0,28,1.0757509,conv,ideal,mmse,tdl
+estimation,ideal_csi,Ideal CSI,3,0,0,0,28,1.0963083,conv,ideal,mmse,tdl
+estimation,ideal_csi,Ideal CSI,4,0,0,0,28,1.0893886,conv,ideal,mmse,tdl
+estimation,ideal_csi,Ideal CSI,5,0,0,0,28,1.1039579,conv,ideal,mmse,tdl
+estimation,ideal_csi,Ideal CSI,6,0,0,0,28,1.0902276,conv,ideal,mmse,tdl
+estimation,ideal_csi,Ideal CSI,7,0,0,0,28,1.0973295,conv,ideal,mmse,tdl
+estimation,ideal_csi,Ideal CSI,8,0,0,0,28,1.0952634,conv,ideal,mmse,tdl
+estimation,ideal_csi,Ideal CSI,9,0,0,0,28,1.0973529,conv,ideal,mmse,tdl
+estimation,ideal_csi,Ideal CSI,10,0,0,0,28,1.0960885,conv,ideal,mmse,tdl
+estimation,ls,LS,-8,0.480654761904762,1,4.31492058503053,8,0.3413678,conv,ls,mmse,tdl
+estimation,ls,LS,-7,0.507068452380952,1,3.61349618691192,8,0.3336181,conv,ls,mmse,tdl
+estimation,ls,LS,-6,0.484002976190476,1,2.76072889433445,8,0.3295933,conv,ls,mmse,tdl
+estimation,ls,LS,-5,0.456473214285714,1,2.24417465195073,8,0.3293345,conv,ls,mmse,tdl
+estimation,ls,LS,-4,0.42671130952381,1,1.81415284078767,8,0.3355863,conv,ls,mmse,tdl
+estimation,ls,LS,-3,0.360119047619048,1,1.42327249885831,8,0.3313852,conv,ls,mmse,tdl
+estimation,ls,LS,-2,0.201264880952381,1,1.11735733369035,8,0.3404267,conv,ls,mmse,tdl
+estimation,ls,LS,-1,0.0209478021978022,0.692307692307692,0.900763510699002,26,1.0774819,conv,ls,mmse,tdl
+estimation,ls,LS,0,0.00361394557823129,0.285714285714286,0.704674770694803,28,1.1616825,conv,ls,mmse,tdl
+estimation,ls,LS,1,0.000850340136054422,0.142857142857143,0.570079001332987,28,1.1562955,conv,ls,mmse,tdl
+estimation,ls,LS,2,0,0,0.440703084765932,28,1.1642863,conv,ls,mmse,tdl
+estimation,ls,LS,3,0,0,0.360452495946285,28,1.1540498,conv,ls,mmse,tdl
+estimation,ls,LS,4,0,0,0.277160289269396,28,1.1992651,conv,ls,mmse,tdl
+estimation,ls,LS,5,0,0,0.222699903302281,28,1.1524477,conv,ls,mmse,tdl
+estimation,ls,LS,6,0,0,0.174914914149311,28,1.1565159,conv,ls,mmse,tdl
+estimation,ls,LS,7,0,0,0.14071540318285,28,1.1619735,conv,ls,mmse,tdl
+estimation,ls,LS,8,0,0,0.111867322625745,28,1.1736106,conv,ls,mmse,tdl
+estimation,ls,LS,9,0,0,0.0894588351929954,28,1.1829291,conv,ls,mmse,tdl
+estimation,ls,LS,10,0,0,0.0717789333285685,28,1.1677679,conv,ls,mmse,tdl
+estimation,lmmse2d,LMMSE2D,-8,0.481770833333333,1,0.236831839199272,8,0.3593285,conv,lmmse2d,mmse,tdl
+estimation,lmmse2d,LMMSE2D,-7,0.446428571428571,1,0.209948914218693,8,0.3367013,conv,lmmse2d,mmse,tdl
+estimation,lmmse2d,LMMSE2D,-6,0.350446428571429,1,0.184226064123998,8,0.3376328,conv,lmmse2d,mmse,tdl
+estimation,lmmse2d,LMMSE2D,-5,0.170386904761905,1,0.174398662652594,8,0.3419592,conv,lmmse2d,mmse,tdl
+estimation,lmmse2d,LMMSE2D,-4,0.0873015873015873,0.888888888888889,0.173509688692903,9,0.3765776,conv,lmmse2d,mmse,tdl
+estimation,lmmse2d,LMMSE2D,-3,0.0076530612244898,0.357142857142857,0.141495534692088,28,1.2048619,conv,lmmse2d,mmse,tdl
+estimation,lmmse2d,LMMSE2D,-2,0.00191326530612245,0.107142857142857,0.161065174549832,28,1.1952419,conv,lmmse2d,mmse,tdl
+estimation,lmmse2d,LMMSE2D,-1,0.000318877551020408,0.0357142857142857,0.160803144165362,28,1.1994678,conv,lmmse2d,mmse,tdl
+estimation,lmmse2d,LMMSE2D,0,0.000531462585034014,0.0357142857142857,0.139166814448821,28,1.1719788,conv,lmmse2d,mmse,tdl
+estimation,lmmse2d,LMMSE2D,1,0,0,0.12839007640805,28,1.1783039,conv,lmmse2d,mmse,tdl
+estimation,lmmse2d,LMMSE2D,2,0,0,0.108153480773485,28,1.1779236,conv,lmmse2d,mmse,tdl
+estimation,lmmse2d,LMMSE2D,3,0,0,0.120725245413832,28,1.1688958,conv,lmmse2d,mmse,tdl
+estimation,lmmse2d,LMMSE2D,4,0,0,0.104735468083143,28,1.1844552,conv,lmmse2d,mmse,tdl
+estimation,lmmse2d,LMMSE2D,5,0,0,0.114648136005284,28,1.1737691,conv,lmmse2d,mmse,tdl
+estimation,lmmse2d,LMMSE2D,6,0,0,0.0962623209093574,28,1.1665433,conv,lmmse2d,mmse,tdl
+estimation,lmmse2d,LMMSE2D,7,0,0,0.0906114234250771,28,1.1771955,conv,lmmse2d,mmse,tdl
+estimation,lmmse2d,LMMSE2D,8,0,0,0.100752018550784,28,1.1758222,conv,lmmse2d,mmse,tdl
+estimation,lmmse2d,LMMSE2D,9,0,0,0.0872706554366894,28,1.20795,conv,lmmse2d,mmse,tdl
+estimation,lmmse2d,LMMSE2D,10,0,0,0.0968672094168195,28,1.1814256,conv,lmmse2d,mmse,tdl

@@ -1,0 +1,6 @@
+CaseKey,CaseLabel,ReferenceSNR_dB,BER_Ref,BLER_Ref,NMSE_Ref,AvgRuntime_s,AvgFrameTime_ms,ComplexityIndex,WorkloadIndex,CapabilityIndex,RequiredSNR_BER1e2_dB,RequiredSNR_BER1e3_dB
+stage1_basic,Stage 1: Uncoded OFDM + Alamouti,4,0.00111607142857143,0.625,NaN,0.04570307,7.49230655737705,1.4,1.4,0.2,0.932850095099307,NaN
+stage2_conv_hard,Stage 2: Conv + Hard,4,2.18973929861737e-05,0.0625,NaN,0.04379905,6.44103676470588,2.2,2.2,0.35,NaN,NaN
+stage3_conv_soft,Stage 3: Conv + Soft,4,1.18129797770859e-05,0.015625,NaN,0.04022154,5.586325,2.6,2.6,0.45,-3.99471732315779,NaN
+stage4_full_chain,Stage 4: Full Receiver Chain,4,0.0283322225278732,1,0.281579106790335,0.34948902,54.607659375,4.9,4.9,0.75,NaN,NaN
+stage5_final,Stage 5: Final Enhanced,4,0.00339899279518835,1,0.093697300927109,0.38196779,56.1717338235294,6.6,7.7,0.95,NaN,NaN

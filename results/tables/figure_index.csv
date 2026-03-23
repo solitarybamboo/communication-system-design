@@ -1,0 +1,16 @@
+Figure,StoryBlock,UseLevel,HowToRead,OneLinePitch
+route_compare_ber.png,两阶段总览,主图,看同一 SNR 轴下五条路线的整体排序,适合作为全局开场，但要说明五条路线分属两个阶段。
+route_compare_bler.png,两阶段总览,主图,看帧级鲁棒性,适合支撑帧级鲁棒性结论。
+route_compare_threshold_bar.png,两阶段总览,主图,看达到目标 BER 所需的 SNR 代价,适合做最直接的 dB 定量比较。
+a_vs_b_ber.png,阶段一,主图,直接看编码增益,B 相对 A 的编码增益很清楚。
+b_vs_c_ber.png,阶段一,主图,直接看软判决增益,C 相对 B 的软信息增益很清楚。
+d_vs_e_ber.png,阶段二,主图,看当前分支相对 main 的增强,当前分支 E 在 BER=1e-2 处仍比 D 约好 2.46 dB。
+route_compare_pareto.png,跨阶段总览,主图,看性能与复杂度权衡,E 的性能最好，但复杂度代价最高。
+branch_estimator_nmse.png,阶段二,主图,看 CSI 估计器质量,LMMSE2D 的 NMSE 持续优于 LS。
+branch_nmse_ber_link.png,阶段二,主图,看 NMSE 改善如何传导到 BER,BER 的改善和 NMSE 的改善趋势是一致的。
+branch_combo_heatmap.png,阶段二,辅图,看估计器-检测器的 BER 排名,Ideal 与 LMMSE2D 的单元格明显优于 LS。
+branch_combo_nmse_heatmap.png,阶段二,辅图,看估计器-检测器的 NMSE 排名,NMSE 热力图可以补充 BER 热力图的机理解释。
+branch_csi_heatmaps.png,阶段二,主图,看估计 CSI 与真值 CSI 的接近程度,LMMSE2D 在视觉上比 LS 更接近真值 CSI。
+incremental_gain_heatmap.png,附录,辅图,看每一步在不同 SNR 下到底增益还是退化,适合放在附录里讨论阶段内增益集中在哪些 SNR。
+c_vs_d_ber.png,附录,谨慎使用,不要单独拿来证明 D 一定强于 C,当前 C->D 对比混合了不同信道真实度和接收假设。
+route_compare_waterfall_gain.png,附录,谨慎使用,当 C->D 仍为负增益时不要单独引用,当前瀑布图里 C->D 为负，若使用必须先解释原因。

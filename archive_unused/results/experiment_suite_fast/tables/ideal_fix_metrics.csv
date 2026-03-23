@@ -1,0 +1,17 @@
+GroupName,CaseKey,CaseLabel,SNR_dB,BER,BLER,NMSE,Frames,RuntimeSec,Codec,CsiMode,Detector,ChannelModel
+ideal_fix,ideal_before_fix,修复前 Ideal CSI,-6,0.217261904761905,1,0.0176328920429843,4,0.2035426,conv,ideal-legacy,mmse,tdl
+ideal_fix,ideal_before_fix,修复前 Ideal CSI,-4,0.0126488095238095,0.625,0.0256720311585482,8,0.3245349,conv,ideal-legacy,mmse,tdl
+ideal_fix,ideal_before_fix,修复前 Ideal CSI,-2,0,0,0.0246551580837938,8,0.342553,conv,ideal-legacy,mmse,tdl
+ideal_fix,ideal_before_fix,修复前 Ideal CSI,0,0,0,0.0201222619017018,8,0.3269561,conv,ideal-legacy,mmse,tdl
+ideal_fix,ideal_before_fix,修复前 Ideal CSI,2,0,0,0.020007702411434,8,0.3163353,conv,ideal-legacy,mmse,tdl
+ideal_fix,ideal_before_fix,修复前 Ideal CSI,4,0,0,0.0291651555053302,8,0.3187687,conv,ideal-legacy,mmse,tdl
+ideal_fix,ideal_before_fix,修复前 Ideal CSI,6,0,0,0.0245083486776692,8,0.3383012,conv,ideal-legacy,mmse,tdl
+ideal_fix,ideal_before_fix,修复前 Ideal CSI,8,0,0,0.0326269510194658,8,0.3145364,conv,ideal-legacy,mmse,tdl
+ideal_fix,ideal_after_fix,修复后 Ideal CSI,-6,0.229166666666667,1,0,4,0.1743685,conv,ideal,mmse,tdl
+ideal_fix,ideal_after_fix,修复后 Ideal CSI,-4,0.00595238095238095,0.25,0,8,0.3193458,conv,ideal,mmse,tdl
+ideal_fix,ideal_after_fix,修复后 Ideal CSI,-2,0,0,0,8,0.3317481,conv,ideal,mmse,tdl
+ideal_fix,ideal_after_fix,修复后 Ideal CSI,0,0,0,0,8,0.3498444,conv,ideal,mmse,tdl
+ideal_fix,ideal_after_fix,修复后 Ideal CSI,2,0,0,0,8,0.3783862,conv,ideal,mmse,tdl
+ideal_fix,ideal_after_fix,修复后 Ideal CSI,4,0,0,0,8,0.3677641,conv,ideal,mmse,tdl
+ideal_fix,ideal_after_fix,修复后 Ideal CSI,6,0,0,0,8,0.3687958,conv,ideal,mmse,tdl
+ideal_fix,ideal_after_fix,修复后 Ideal CSI,8,0,0,0,8,0.379937,conv,ideal,mmse,tdl

@@ -1,0 +1,44 @@
+VersionKey,Stage,Case,SNR_dB,BER,BLER,NMSE,Frames,Notes
+current_workspace,formal,Baseline-Conv-LS-MMSE,-2,0.0967261904761905,1,1.08775130419774,6,Current workspace run
+current_workspace,formal,Baseline-Conv-LS-MMSE,0,0.00359623015873016,0.208333333333333,0.700699421991637,24,Current workspace run
+current_workspace,formal,Baseline-Conv-LS-MMSE,2,0,0,0.442953318582404,24,Current workspace run
+current_workspace,formal,Baseline-Conv-LS-MMSE,4,0,0,0.280206031501037,24,Current workspace run
+current_workspace,formal,Baseline-Conv-LS-MMSE,6,0,0,0.177511816343505,24,Current workspace run
+current_workspace,formal,Baseline-Conv-LS-MMSE,8,0,0,0.112710095004406,24,Current workspace run
+current_workspace,formal,Baseline-Conv-LS-MMSE,10,0,0,0.0718181656764901,24,Current workspace run
+current_workspace,formal,Baseline-Conv-LS-MMSE,12,0,0,0.0460132839517906,24,Current workspace run
+current_workspace,formal,Conv-Ideal-MMSE-Audit,-2,0.00037202380952381,0.0416666666666667,0,24,Current workspace run
+current_workspace,formal,Conv-Ideal-MMSE-Audit,0,0,0,0,24,Current workspace run
+current_workspace,formal,Conv-Ideal-MMSE-Audit,2,0,0,0,24,Current workspace run
+current_workspace,formal,Conv-Ideal-MMSE-Audit,4,0,0,0,24,Current workspace run
+current_workspace,formal,Conv-Ideal-MMSE-Audit,6,0,0,0,24,Current workspace run
+current_workspace,formal,Conv-Ideal-MMSE-Audit,8,0,0,0,24,Current workspace run
+current_workspace,formal,Conv-Ideal-MMSE-Audit,10,0,0,0,24,Current workspace run
+current_workspace,formal,Conv-Ideal-MMSE-Audit,12,0,0,0,24,Current workspace run
+current_workspace,formal,NRLDPC-Ideal-MMSE,-2,0,0,0,24,Current workspace run
+current_workspace,formal,NRLDPC-Ideal-MMSE,0,0,0,0,24,Current workspace run
+current_workspace,formal,NRLDPC-Ideal-MMSE,2,0,0,0,24,Current workspace run
+current_workspace,formal,NRLDPC-Ideal-MMSE,4,0,0,0,24,Current workspace run
+current_workspace,formal,NRLDPC-Ideal-MMSE,6,0,0,0,24,Current workspace run
+current_workspace,formal,NRLDPC-Ideal-MMSE,8,0,0,0,24,Current workspace run
+current_workspace,formal,NRLDPC-Ideal-MMSE,10,0,0,0,24,Current workspace run
+current_workspace,formal,NRLDPC-Ideal-MMSE,12,0,0,0,24,Current workspace run
+current_workspace,formal,NRLDPC-LMMSE2D-MMSE,-2,0,0,0.147869859965704,24,Current workspace run
+current_workspace,formal,NRLDPC-LMMSE2D-MMSE,0,0,0,0.133143134658401,24,Current workspace run
+current_workspace,formal,NRLDPC-LMMSE2D-MMSE,2,0,0,0.120816495211541,24,Current workspace run
+current_workspace,formal,NRLDPC-LMMSE2D-MMSE,4,0,0,0.110405903321226,24,Current workspace run
+current_workspace,formal,NRLDPC-LMMSE2D-MMSE,6,0,0,0.101560471929084,24,Current workspace run
+current_workspace,formal,NRLDPC-LMMSE2D-MMSE,8,0,0,0.0940159899488255,24,Current workspace run
+current_workspace,formal,NRLDPC-LMMSE2D-MMSE,10,0,0,0.0875649730821147,24,Current workspace run
+current_workspace,formal,NRLDPC-LMMSE2D-MMSE,12,0,0,0.0820191647175462,24,Current workspace run
+current_workspace,formal,NRLDPC-LS-MMSE,-2,0.0758547008547008,0.666666666666667,1.07047342936682,9,Current workspace run
+current_workspace,formal,NRLDPC-LS-MMSE,0,0,0,0.699873235754673,24,Current workspace run
+current_workspace,formal,NRLDPC-LS-MMSE,2,0,0,0.441764889464578,24,Current workspace run
+current_workspace,formal,NRLDPC-LS-MMSE,4,0,0,0.279492743062374,24,Current workspace run
+current_workspace,formal,NRLDPC-LS-MMSE,6,0,0,0.177096246738827,24,Current workspace run
+current_workspace,formal,NRLDPC-LS-MMSE,8,0,0,0.112480725317892,24,Current workspace run
+current_workspace,formal,NRLDPC-LS-MMSE,10,0,0,0.0717049711693796,24,Current workspace run
+current_workspace,formal,NRLDPC-LS-MMSE,12,0,0,0.04597235123066,24,Current workspace run
+current_workspace,smoke,Baseline-Conv-LS-MMSE,4,0,0,0.275574072621572,12,Short smoke check at 4 dB
+current_workspace,smoke,NRLDPC-Ideal-MMSE,4,0,0,0,12,Short smoke check at 4 dB
+current_workspace,smoke,NRLDPC-LS-MMSE,4,0,0,0.273435201479801,12,Short smoke check at 4 dB

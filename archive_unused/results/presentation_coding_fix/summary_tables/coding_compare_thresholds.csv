@@ -1,0 +1,9 @@
+CaseKey,CaseLabel,TargetBER,RequiredSNR_dB,ReachedInSweep
+uncoded,Uncoded,0.01,2.63776430116317,1
+uncoded,Uncoded,0.001,5.42723011408213,1
+conv_hard,Conv + Hard Viterbi,0.01,-1.3002748567416,1
+conv_hard,Conv + Hard Viterbi,0.001,-0.390628685964515,1
+conv_soft,Conv + Soft Viterbi,0.01,-3.80487240263109,1
+conv_soft,Conv + Soft Viterbi,0.001,-3.62438516236798,1
+nr_ldpc,NR-LDPC,0.01,-3.77806579466953,1
+nr_ldpc,NR-LDPC,0.001,-3.60025921520257,1

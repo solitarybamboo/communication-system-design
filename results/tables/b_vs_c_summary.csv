@@ -1,0 +1,2 @@
+LeftRoute,RightRoute,LeftThreshold,RightThreshold,Gain_dB,Summary
+B,C,-2.19611719904973,-3.80734258271917,1.61122538366945,C 相对 B 在 BER=1e-02 处约提升 1.61 dB。

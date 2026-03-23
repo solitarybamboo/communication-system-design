@@ -1,0 +1,21 @@
+CaseLabel,SNR_dB,BER,BLER,NMSE
+Uncoded,0,NaN,NaN,NaN
+Uncoded,2,NaN,NaN,NaN
+Uncoded,4,NaN,NaN,NaN
+Uncoded,6,NaN,NaN,NaN
+Uncoded,8,NaN,NaN,NaN
+Conv + Hard Viterbi,0,NaN,NaN,NaN
+Conv + Hard Viterbi,2,NaN,NaN,NaN
+Conv + Hard Viterbi,4,NaN,NaN,NaN
+Conv + Hard Viterbi,6,NaN,NaN,NaN
+Conv + Hard Viterbi,8,NaN,NaN,NaN
+Conv + Soft Viterbi,0,NaN,NaN,NaN
+Conv + Soft Viterbi,2,NaN,NaN,NaN
+Conv + Soft Viterbi,4,NaN,NaN,NaN
+Conv + Soft Viterbi,6,NaN,NaN,NaN
+Conv + Soft Viterbi,8,NaN,NaN,NaN
+NR-LDPC,0,NaN,NaN,NaN
+NR-LDPC,2,NaN,NaN,NaN
+NR-LDPC,4,NaN,NaN,NaN
+NR-LDPC,6,NaN,NaN,NaN
+NR-LDPC,8,NaN,NaN,NaN

@@ -1,0 +1,40 @@
+GroupName,CaseKey,CaseLabel,SNR_dB,BER,BLER,NMSE,Frames,RuntimeSec,Codec,CsiMode,Detector,ChannelModel
+channel_est_compare,ideal_csi,Ideal CSI,0,0,0,0,28,1.4566822,conv,ideal,mmse,tdl
+channel_est_compare,ideal_csi,Ideal CSI,1,0,0,0,28,1.3312676,conv,ideal,mmse,tdl
+channel_est_compare,ideal_csi,Ideal CSI,2,0,0,0,28,1.32807,conv,ideal,mmse,tdl
+channel_est_compare,ideal_csi,Ideal CSI,3,0,0,0,28,1.4122971,conv,ideal,mmse,tdl
+channel_est_compare,ideal_csi,Ideal CSI,4,0,0,0,28,1.406632,conv,ideal,mmse,tdl
+channel_est_compare,ideal_csi,Ideal CSI,5,0,0,0,28,1.3344534,conv,ideal,mmse,tdl
+channel_est_compare,ideal_csi,Ideal CSI,6,0,0,0,28,1.3692419,conv,ideal,mmse,tdl
+channel_est_compare,ideal_csi,Ideal CSI,7,0,0,0,28,1.3330062,conv,ideal,mmse,tdl
+channel_est_compare,ideal_csi,Ideal CSI,8,0,0,0,28,1.3454791,conv,ideal,mmse,tdl
+channel_est_compare,ideal_csi,Ideal CSI,9,0,0,0,28,1.3556595,conv,ideal,mmse,tdl
+channel_est_compare,ideal_csi,Ideal CSI,10,0,0,0,28,1.331505,conv,ideal,mmse,tdl
+channel_est_compare,ideal_csi,Ideal CSI,11,0,0,0,28,1.3217796,conv,ideal,mmse,tdl
+channel_est_compare,ideal_csi,Ideal CSI,12,0,0,0,28,1.3260335,conv,ideal,mmse,tdl
+channel_est_compare,ls,LS,0,0.00212585034013605,0.178571428571429,0.704058423757875,28,1.3917741,conv,ls,mmse,tdl
+channel_est_compare,ls,LS,1,0.000637755102040816,0.0357142857142857,0.558552998293042,28,1.4086082,conv,ls,mmse,tdl
+channel_est_compare,ls,LS,2,0,0,0.444583559472544,28,1.3850787,conv,ls,mmse,tdl
+channel_est_compare,ls,LS,3,0,0,0.35158072339946,28,1.3735686,conv,ls,mmse,tdl
+channel_est_compare,ls,LS,4,0,0,0.279048859178934,28,1.4100906,conv,ls,mmse,tdl
+channel_est_compare,ls,LS,5,0,0,0.222091246267544,28,1.412955,conv,ls,mmse,tdl
+channel_est_compare,ls,LS,6,0,0,0.175720094063331,28,1.3999036,conv,ls,mmse,tdl
+channel_est_compare,ls,LS,7,0,0,0.139867022849065,28,1.4137303,conv,ls,mmse,tdl
+channel_est_compare,ls,LS,8,0,0,0.111947529833761,28,1.4091246,conv,ls,mmse,tdl
+channel_est_compare,ls,LS,9,0,0,0.0891796079395719,28,1.4363966,conv,ls,mmse,tdl
+channel_est_compare,ls,LS,10,0,0,0.0712141647321198,28,1.4008315,conv,ls,mmse,tdl
+channel_est_compare,ls,LS,11,0,0,0.0569008576328377,28,1.3885845,conv,ls,mmse,tdl
+channel_est_compare,ls,LS,12,0,0,0.0462470421486884,28,1.3476936,conv,ls,mmse,tdl
+channel_est_compare,lmmse2d,LMMSE2D,0,0,0,0.146681991110594,28,1.4871131,conv,lmmse2d,mmse,tdl
+channel_est_compare,lmmse2d,LMMSE2D,1,0,0,0.138194631952579,28,1.5419615,conv,lmmse2d,mmse,tdl
+channel_est_compare,lmmse2d,LMMSE2D,2,0,0,0.111590907661864,28,1.5649791,conv,lmmse2d,mmse,tdl
+channel_est_compare,lmmse2d,LMMSE2D,3,0,0,0.109961461066975,28,1.4078245,conv,lmmse2d,mmse,tdl
+channel_est_compare,lmmse2d,LMMSE2D,4,0,0,0.101876368162193,28,1.3976351,conv,lmmse2d,mmse,tdl
+channel_est_compare,lmmse2d,LMMSE2D,5,0,0,0.0938522572321121,28,1.4543814,conv,lmmse2d,mmse,tdl
+channel_est_compare,lmmse2d,LMMSE2D,6,0,0,0.114388504735885,28,1.3152453,conv,lmmse2d,mmse,tdl
+channel_est_compare,lmmse2d,LMMSE2D,7,0,0,0.0971200982921845,28,1.3231522,conv,lmmse2d,mmse,tdl
+channel_est_compare,lmmse2d,LMMSE2D,8,0,0,0.0946725467141217,28,1.2619046,conv,lmmse2d,mmse,tdl
+channel_est_compare,lmmse2d,LMMSE2D,9,0,0,0.0831783374211835,28,1.6314293,conv,lmmse2d,mmse,tdl
+channel_est_compare,lmmse2d,LMMSE2D,10,0,0,0.0837282009582043,28,3.5502052,conv,lmmse2d,mmse,tdl
+channel_est_compare,lmmse2d,LMMSE2D,11,0,0,0.0835596995925829,28,3.8699284,conv,lmmse2d,mmse,tdl
+channel_est_compare,lmmse2d,LMMSE2D,12,0,0,0.0894561017382417,28,3.5397126,conv,lmmse2d,mmse,tdl

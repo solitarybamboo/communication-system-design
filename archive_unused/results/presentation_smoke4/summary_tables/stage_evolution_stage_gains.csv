@@ -1,0 +1,9 @@
+FromStage,ToStage,ModuleName,TargetBER,PreviousRequiredSNR_dB,CurrentRequiredSNR_dB,AdjacentGain_dB,BaselineGain_dB
+Stage 1: Uncoded OFDM + Alamouti,Stage 2: Conv + Hard,Convolutional coding,0.01,0.932850095099307,NaN,NaN,NaN
+Stage 1: Uncoded OFDM + Alamouti,Stage 2: Conv + Hard,Convolutional coding,0.001,NaN,NaN,NaN,NaN
+Stage 2: Conv + Hard,Stage 3: Conv + Soft,Soft-decision decoding,0.01,NaN,-3.99471732315779,NaN,4.92756741825709
+Stage 2: Conv + Hard,Stage 3: Conv + Soft,Soft-decision decoding,0.001,NaN,NaN,NaN,NaN
+Stage 3: Conv + Soft,Stage 4: Full Receiver Chain,Full receiver chain,0.01,-3.99471732315779,NaN,NaN,NaN
+Stage 3: Conv + Soft,Stage 4: Full Receiver Chain,Full receiver chain,0.001,NaN,NaN,NaN,NaN
+Stage 4: Full Receiver Chain,Stage 5: Final Enhanced,LMMSE2D + NR-LDPC,0.01,NaN,NaN,NaN,NaN
+Stage 4: Full Receiver Chain,Stage 5: Final Enhanced,LMMSE2D + NR-LDPC,0.001,NaN,NaN,NaN,NaN

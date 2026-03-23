@@ -1,35 +1,53 @@
-function [symHat, effGain] = alamouti_decode_2rx(y11, y12, y21, y22, H, noiseVar, detector)
+function [symHat, postSINR, eqNoiseVar] = alamouti_decode_2rx(y11, y12, y21, y22, H1, H2, noiseVar, detector)
 
-y11 = y11(:);
-y12 = y12(:);
-y21 = y21(:);
-y22 = y22(:);
-numTone = numel(y11);
+% Inputs:
+%   y11,y12,y21,y22 - Received REs on one subcarrier over two OFDM symbols
+%   H1,H2           - 2x2 channel matrices for the 1st and 2nd OFDM symbol
+%   noiseVar        - Frequency-domain noise variance per receive branch
+%   detector        - 'zf' or 'mmse'
+%
+% Outputs:
+%   symHat          - 2x1 vector estimating the original BPSK symbols
+%   postSINR        - 2x1 post-equalization SINR estimate for max-log LLR
+%   eqNoiseVar      - 2x1 equivalent noise variance after equalization
 
-symHat = zeros(2 * numTone, 1);
-effGain = zeros(2 * numTone, 1);
+Heq = [
+    H1(1, 1) / sqrt(2),              H1(1, 2) / sqrt(2)
+    H1(2, 1) / sqrt(2),              H1(2, 2) / sqrt(2)
+    conj(H2(1, 2)) / sqrt(2),       -conj(H2(1, 1)) / sqrt(2)
+    conj(H2(2, 2)) / sqrt(2),       -conj(H2(2, 1)) / sqrt(2)
+];
 
-for k = 1:numTone
-    h11 = H(1, 1, k);
-    h12 = H(1, 2, k);
-    h21 = H(2, 1, k);
-    h22 = H(2, 2, k);
+yEq = [y11; y21; conj(y12); conj(y22)];
 
-    z1 = conj(h11) * y11(k) + h12 * conj(y12(k)) + ...
-         conj(h21) * y21(k) + h22 * conj(y22(k));
-    z2 = conj(h12) * y11(k) - h11 * conj(y12(k)) + ...
-         conj(h22) * y21(k) - h21 * conj(y22(k));
+switch lower(detector)
+    case 'zf'
+        W = pinv(Heq);
+    otherwise
+        W = (Heq' * Heq + noiseVar * eye(2)) \ Heq';
+end
 
-    gain = abs(h11)^2 + abs(h12)^2 + abs(h21)^2 + abs(h22)^2;
-    if strcmpi(detector, 'mmse')
-        denom = gain + noiseVar;
+effectiveChannel = W * Heq;
+rawEstimate = W * yEq;
+
+symHat = complex(zeros(2, 1));
+postSINR = zeros(2, 1);
+eqNoiseVar = zeros(2, 1);
+
+for streamIdx = 1:2
+    gii = effectiveChannel(streamIdx, streamIdx);
+    interferencePower = sum(abs(effectiveChannel(streamIdx, :)).^2) - abs(gii)^2;
+    noiseEnhancement = noiseVar * sum(abs(W(streamIdx, :)).^2);
+    denominator = interferencePower + noiseEnhancement + eps;
+
+    postSINR(streamIdx) = abs(gii)^2 / denominator;
+    eqNoiseVar(streamIdx) = 1 / max(postSINR(streamIdx), eps);
+
+    if abs(gii) > eps
+        symHat(streamIdx) = rawEstimate(streamIdx) / gii;
     else
-        denom = gain + eps;
+        symHat(streamIdx) = rawEstimate(streamIdx);
     end
-
-    symHat(2 * k - 1) = z1 / denom;
-    symHat(2 * k) = z2 / denom;
-    effGain(2 * k - 1:2 * k) = gain;
 end
 
 end

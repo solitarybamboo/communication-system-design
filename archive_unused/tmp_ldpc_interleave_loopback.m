@@ -1,0 +1,10 @@
+cfg=default_sim_config;
+txBits=int8(randi([0 1],cfg.ldpc.transportBlockSize,1));
+[codedBits, codecMeta]=nrldpc_encode_frame(txBits,cfg);
+[codedInter, pattern]=interleave_bits(double(codedBits));
+codedInter=int8(codedInter);
+llrInter = 20*(1 - 2*double(codedInter));
+llr = deinterleave_bits(llrInter, pattern);
+[bitsHat, blockError, decoderInfo] = nrldpc_decode_frame(llr, codecMeta, cfg);
+disp([sum(bitsHat~=txBits) numel(txBits) blockError]);
+disp(decoderInfo);

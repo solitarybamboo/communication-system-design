@@ -1,0 +1,21 @@
+Figure,DataFile,Description
+pretty_abc_ber.png,pretty_abc_ber.csv,A/B/C BER curves for the presentation figure.
+pretty_abc_gain.png,pretty_abc_gain_thresholds.csv,A/B/C threshold points used by the gain decomposition figure.
+pretty_abc_gain.png,pretty_abc_gain_breakdown.csv,Incremental gains for A->B and B->C.
+pretty_de_ber.png,pretty_de_ber.csv,D/E BER curves for the presentation figure.
+pretty_de_summary.png,pretty_de_summary.csv,Threshold/runtime comparison for D and E.
+c_vs_d_ber.png,c_vs_d_ber.csv,C/D BER comparison data.
+c_vs_d_bler.png,c_vs_d_bler.csv,C/D BLER comparison data.
+pretty_estimator_overview_cn.png,pretty_estimator_overview_cn.csv,Estimator BER/NMSE data used by the Chinese overview figure.
+pretty_threshold_story.png,pretty_threshold_story.csv,Threshold storyline table with gains versus previous route and route A.
+branch_coding_ber.png,branch_coding_ber.csv,Branch coding BER data.
+branch_coding_bler.png,branch_coding_bler.csv,Branch coding BLER data.
+branch_detector_ber.png,branch_detector_ber.csv,Branch detector BER data.
+branch_detector_bler.png,branch_detector_bler.csv,Branch detector BLER data.
+branch_estimator_ber.png,branch_estimator_ber.csv,Branch estimator BER data.
+branch_estimator_bler.png,branch_estimator_bler.csv,Branch estimator BLER data.
+branch_estimator_nmse.png,branch_estimator_nmse.csv,Branch estimator NMSE data.
+route_compare_heatmap.png,route_compare_heatmap.csv,Route-compare heatmap source data in long format.
+branch_combo_heatmap.png,branch_combo_heatmap.csv,Estimator-detector BER heatmap data.
+branch_combo_nmse_heatmap.png,branch_combo_nmse_heatmap.csv,Estimator-detector NMSE heatmap data.
+satellite_channel_profile.png,satellite_channel_profile.csv,Satellite/supporting plot data describing the default channel profile.

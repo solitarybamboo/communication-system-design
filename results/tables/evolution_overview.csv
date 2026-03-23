@@ -1,0 +1,6 @@
+Route,Stage,NewModules,PrimaryGainSource,Interpretation,KeyEvidenceFigure
+A,阶段一：理想基线,基础 OFDM+BPSK+Alamouti,建立基线,用于证明理想化链路下的基础能力,route_compare_ber.png
+B,阶段一：理想基线,加入卷积编码与硬判决,编码增益,用于证明理想化链路下编码带来的增益,a_vs_b_ber.png
+C,阶段一：理想基线,切换到软判决,软信息增益,用于证明理想化链路下软判决带来的增益,b_vs_c_ber.png
+D,阶段二：真实工程链,加入完整 2x2 接收链、LS 与 MMSE,建立真实工程接收链基线,用于把系统从理想基线切换到更真实的工程链路,main_internal_detector_ber.png
+E,阶段二：真实工程链,加入 LMMSE2D、更强编码和更丰富指标,CSI 与编码协同增益,用于证明当前分支在真实工程链上的增强,d_vs_e_ber.png

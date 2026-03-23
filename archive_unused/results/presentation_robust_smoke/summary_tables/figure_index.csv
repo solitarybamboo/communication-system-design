@@ -1,0 +1,5 @@
+PlotName,GroupName,PNG,PDF
+"robustness_nmse_surface","robustness_3d","D:\data\communication\大三下\通信系统仿真\results\presentation_robust_smoke\figures\robustness_nmse_surface.png","D:\data\communication\大三下\通信系统仿真\results\presentation_robust_smoke\figures\robustness_nmse_surface.pdf"
+"robustness_nmse_heatmap","robustness_3d","D:\data\communication\大三下\通信系统仿真\results\presentation_robust_smoke\figures\robustness_nmse_heatmap.png","D:\data\communication\大三下\通信系统仿真\results\presentation_robust_smoke\figures\robustness_nmse_heatmap.pdf"
+"robustness_ber_surface","robustness_3d","D:\data\communication\大三下\通信系统仿真\results\presentation_robust_smoke\figures\robustness_ber_surface.png","D:\data\communication\大三下\通信系统仿真\results\presentation_robust_smoke\figures\robustness_ber_surface.pdf"
+"robustness_ber_heatmap","robustness_3d","D:\data\communication\大三下\通信系统仿真\results\presentation_robust_smoke\figures\robustness_ber_heatmap.png","D:\data\communication\大三下\通信系统仿真\results\presentation_robust_smoke\figures\robustness_ber_heatmap.pdf"

@@ -1,0 +1,5 @@
+PlotName,GroupName,PNG,PDF
+"detector_ber_curve","detector_compare","D:\data\communication\大三下\通信系统仿真\results\presentation_detector_fix\figures\detector_ber_curve.png","D:\data\communication\大三下\通信系统仿真\results\presentation_detector_fix\figures\detector_ber_curve.pdf"
+"detector_bler_curve","detector_compare","D:\data\communication\大三下\通信系统仿真\results\presentation_detector_fix\figures\detector_bler_curve.png","D:\data\communication\大三下\通信系统仿真\results\presentation_detector_fix\figures\detector_bler_curve.pdf"
+"detector_dumbbell","detector_compare","D:\data\communication\大三下\通信系统仿真\results\presentation_detector_fix\figures\detector_dumbbell.png","D:\data\communication\大三下\通信系统仿真\results\presentation_detector_fix\figures\detector_dumbbell.pdf"
+"detector_constellation_panel","detector_compare","D:\data\communication\大三下\通信系统仿真\results\presentation_detector_fix\figures\detector_constellation_panel.png","D:\data\communication\大三下\通信系统仿真\results\presentation_detector_fix\figures\detector_constellation_panel.pdf"

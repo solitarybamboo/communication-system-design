@@ -1,0 +1,71 @@
+GroupName,CaseKey,CaseLabel,SNR_dB,BER,BLER,NMSE,Frames,RuntimeSec,Codec,CsiMode,Detector,ChannelModel
+stage_evolution,stage1_basic,Stage 1: Uncoded OFDM + Alamouti,-8,0.359375,1,4.26004186380911,4,1.0080756,none,ls,zf,tdl
+stage_evolution,stage1_basic,Stage 1: Uncoded OFDM + Alamouti,-6,0.296502976190476,1,2.80135559234428,4,0.4060006,none,ls,zf,tdl
+stage_evolution,stage1_basic,Stage 1: Uncoded OFDM + Alamouti,-4,0.227678571428571,1,1.71167998248011,4,0.2233353,none,ls,zf,tdl
+stage_evolution,stage1_basic,Stage 1: Uncoded OFDM + Alamouti,-2,0.155133928571429,1,1.11256998210516,4,0.2636074,none,ls,zf,tdl
+stage_evolution,stage1_basic,Stage 1: Uncoded OFDM + Alamouti,0,0.095610119047619,1,0.709042772927279,4,0.2137738,none,ls,zf,tdl
+stage_evolution,stage1_basic,Stage 1: Uncoded OFDM + Alamouti,2,0.03125,1,0.444030692368023,4,0.2263498,none,ls,zf,tdl
+stage_evolution,stage1_basic,Stage 1: Uncoded OFDM + Alamouti,4,0.0078125,1,0.285605612012953,8,0.3854113,none,ls,zf,tdl
+stage_evolution,stage1_basic,Stage 1: Uncoded OFDM + Alamouti,6,0.00223214285714286,0.75,0.181909454069006,8,0.3623656,none,ls,zf,tdl
+stage_evolution,stage1_basic,Stage 1: Uncoded OFDM + Alamouti,8,0.00111607142857143,0.5,0.111198441066774,8,0.3755316,none,ls,zf,tdl
+stage_evolution,stage1_basic,Stage 1: Uncoded OFDM + Alamouti,10,0.000186011904761905,0.125,0.0678620912818338,8,0.3894095,none,ls,zf,tdl
+stage_evolution,stage1_basic,Stage 1: Uncoded OFDM + Alamouti,12,0,0,0.0465403314552368,8,0.3568431,none,ls,zf,tdl
+stage_evolution,stage1_basic,Stage 1: Uncoded OFDM + Alamouti,14,0,0,0.0292350050377386,8,0.3744448,none,ls,zf,tdl
+stage_evolution,stage1_basic,Stage 1: Uncoded OFDM + Alamouti,16,0,0,0.0199129031928042,8,0.3812319,none,ls,zf,tdl
+stage_evolution,stage1_basic,Stage 1: Uncoded OFDM + Alamouti,18,0,0,0.0129353345768468,8,0.4356543,none,ls,zf,tdl
+stage_evolution,stage2_conv_hard,Stage 2: Conv + Hard,-8,0.503720238095238,1,4.41410226036312,4,0.2850886,conv,ls,zf,tdl
+stage_evolution,stage2_conv_hard,Stage 2: Conv + Hard,-6,0.493303571428571,1,2.71385639144888,4,0.2311445,conv,ls,zf,tdl
+stage_evolution,stage2_conv_hard,Stage 2: Conv + Hard,-4,0.433779761904762,1,1.74311462671275,4,0.2031843,conv,ls,zf,tdl
+stage_evolution,stage2_conv_hard,Stage 2: Conv + Hard,-2,0.276041666666667,1,1.11550265732455,4,0.2135436,conv,ls,zf,tdl
+stage_evolution,stage2_conv_hard,Stage 2: Conv + Hard,0,0.0280612244897959,0.857142857142857,0.729144518075759,7,0.2907185,conv,ls,zf,tdl
+stage_evolution,stage2_conv_hard,Stage 2: Conv + Hard,2,0.00111607142857143,0.375,0.450663874898704,8,0.3478293,conv,ls,zf,tdl
+stage_evolution,stage2_conv_hard,Stage 2: Conv + Hard,4,0.00111607142857143,0.25,0.276052167498147,8,0.3566773,conv,ls,zf,tdl
+stage_evolution,stage2_conv_hard,Stage 2: Conv + Hard,6,0,0,0.179074839786069,8,0.3436896,conv,ls,zf,tdl
+stage_evolution,stage2_conv_hard,Stage 2: Conv + Hard,8,0,0,0.116884151458933,8,0.341407,conv,ls,zf,tdl
+stage_evolution,stage2_conv_hard,Stage 2: Conv + Hard,10,0,0,0.0735046949127301,8,0.3626736,conv,ls,zf,tdl
+stage_evolution,stage2_conv_hard,Stage 2: Conv + Hard,12,0,0,0.0450893799399177,8,0.3629871,conv,ls,zf,tdl
+stage_evolution,stage2_conv_hard,Stage 2: Conv + Hard,14,0,0,0.0304911255832943,8,0.3708725,conv,ls,zf,tdl
+stage_evolution,stage2_conv_hard,Stage 2: Conv + Hard,16,0,0,0.0204169894779706,8,0.4008103,conv,ls,zf,tdl
+stage_evolution,stage2_conv_hard,Stage 2: Conv + Hard,18,0,0,0.0132226356838961,8,0.3500389,conv,ls,zf,tdl
+stage_evolution,stage3_conv_soft,Stage 3: Conv + Soft,-8,0.499255952380952,1,4.281133084165,4,0.2402132,conv,ls,zf,tdl
+stage_evolution,stage3_conv_soft,Stage 3: Conv + Soft,-6,0.492559523809524,1,2.77055520037127,4,0.2113909,conv,ls,zf,tdl
+stage_evolution,stage3_conv_soft,Stage 3: Conv + Soft,-4,0.425595238095238,1,1.79345707942109,4,0.2486311,conv,ls,zf,tdl
+stage_evolution,stage3_conv_soft,Stage 3: Conv + Soft,-2,0.136160714285714,1,1.09888375500057,4,0.2213689,conv,ls,zf,tdl
+stage_evolution,stage3_conv_soft,Stage 3: Conv + Soft,0,0.0182291666666667,0.625,0.70040344491247,8,0.440311,conv,ls,zf,tdl
+stage_evolution,stage3_conv_soft,Stage 3: Conv + Soft,2,0.00037202380952381,0.125,0.440390996709838,8,0.4071241,conv,ls,zf,tdl
+stage_evolution,stage3_conv_soft,Stage 3: Conv + Soft,4,0,0,0.275432028168997,8,0.3797166,conv,ls,zf,tdl
+stage_evolution,stage3_conv_soft,Stage 3: Conv + Soft,6,0.00037202380952381,0.125,0.180021914479232,8,0.3844907,conv,ls,zf,tdl
+stage_evolution,stage3_conv_soft,Stage 3: Conv + Soft,8,0,0,0.111304085770053,8,0.4275711,conv,ls,zf,tdl
+stage_evolution,stage3_conv_soft,Stage 3: Conv + Soft,10,0,0,0.0719392651187116,8,0.4361791,conv,ls,zf,tdl
+stage_evolution,stage3_conv_soft,Stage 3: Conv + Soft,12,0,0,0.0450407281721727,8,0.3919147,conv,ls,zf,tdl
+stage_evolution,stage3_conv_soft,Stage 3: Conv + Soft,14,0,0,0.0348830787552299,8,0.3582856,conv,ls,zf,tdl
+stage_evolution,stage3_conv_soft,Stage 3: Conv + Soft,16,0,0,0.022724655912872,8,0.3800841,conv,ls,zf,tdl
+stage_evolution,stage3_conv_soft,Stage 3: Conv + Soft,18,0,0,0.0132624167709142,8,0.4437668,conv,ls,zf,tdl
+stage_evolution,stage4_full_chain,Stage 4: Full Receiver Chain,-8,0.483630952380952,1,4.55845346011488,4,0.2473246,conv,ls,mmse,tdl
+stage_evolution,stage4_full_chain,Stage 4: Full Receiver Chain,-6,0.472470238095238,1,2.86202163791848,4,0.2274482,conv,ls,mmse,tdl
+stage_evolution,stage4_full_chain,Stage 4: Full Receiver Chain,-4,0.438244047619048,1,1.79774050883985,4,0.2186945,conv,ls,mmse,tdl
+stage_evolution,stage4_full_chain,Stage 4: Full Receiver Chain,-2,0.220982142857143,1,1.1304196649852,4,0.2191678,conv,ls,mmse,tdl
+stage_evolution,stage4_full_chain,Stage 4: Full Receiver Chain,0,0,0,0.695256966831013,8,0.4810242,conv,ls,mmse,tdl
+stage_evolution,stage4_full_chain,Stage 4: Full Receiver Chain,2,0,0,0.445910297789022,8,0.456628,conv,ls,mmse,tdl
+stage_evolution,stage4_full_chain,Stage 4: Full Receiver Chain,4,0,0,0.281579106790335,8,0.4449129,conv,ls,mmse,tdl
+stage_evolution,stage4_full_chain,Stage 4: Full Receiver Chain,6,0,0,0.178138254641012,8,0.4554311,conv,ls,mmse,tdl
+stage_evolution,stage4_full_chain,Stage 4: Full Receiver Chain,8,0,0,0.114698914968474,8,0.384248,conv,ls,mmse,tdl
+stage_evolution,stage4_full_chain,Stage 4: Full Receiver Chain,10,0,0,0.0729456768372993,8,0.4290461,conv,ls,mmse,tdl
+stage_evolution,stage4_full_chain,Stage 4: Full Receiver Chain,12,0,0,0.0466697533956663,8,0.4037328,conv,ls,mmse,tdl
+stage_evolution,stage4_full_chain,Stage 4: Full Receiver Chain,14,0,0,0.0296988182990115,8,0.4011928,conv,ls,mmse,tdl
+stage_evolution,stage4_full_chain,Stage 4: Full Receiver Chain,16,0,0,0.0229954364721368,8,0.4344314,conv,ls,mmse,tdl
+stage_evolution,stage4_full_chain,Stage 4: Full Receiver Chain,18,0,0,0.0130397396458399,8,0.4281019,conv,ls,mmse,tdl
+stage_evolution,stage5_final,Stage 5: Final Enhanced,-8,0.286858974358974,1,0.240396560722376,4,0.8429095,nrldpc,lmmse2d,mmse,tdl
+stage_evolution,stage5_final,Stage 5: Final Enhanced,-6,0.240384615384615,1,0.222358801559213,4,0.3405423,nrldpc,lmmse2d,mmse,tdl
+stage_evolution,stage5_final,Stage 5: Final Enhanced,-4,0.102564102564103,1,0.124643025532923,4,0.2118234,nrldpc,lmmse2d,mmse,tdl
+stage_evolution,stage5_final,Stage 5: Final Enhanced,-2,0,0,0.138073831926061,8,0.4649727,nrldpc,lmmse2d,mmse,tdl
+stage_evolution,stage5_final,Stage 5: Final Enhanced,0,0,0,0.113373675550449,8,0.4694117,nrldpc,lmmse2d,mmse,tdl
+stage_evolution,stage5_final,Stage 5: Final Enhanced,2,0,0,0.145744517479793,8,0.3925352,nrldpc,lmmse2d,mmse,tdl
+stage_evolution,stage5_final,Stage 5: Final Enhanced,4,0,0,0.093697300927109,8,0.4812224,nrldpc,lmmse2d,mmse,tdl
+stage_evolution,stage5_final,Stage 5: Final Enhanced,6,0,0,0.101738351847127,8,0.4386777,nrldpc,lmmse2d,mmse,tdl
+stage_evolution,stage5_final,Stage 5: Final Enhanced,8,0,0,0.0970780824669932,8,0.4199349,nrldpc,lmmse2d,mmse,tdl
+stage_evolution,stage5_final,Stage 5: Final Enhanced,10,0,0,0.0882112893516542,8,0.4012491,nrldpc,lmmse2d,mmse,tdl
+stage_evolution,stage5_final,Stage 5: Final Enhanced,12,0,0,0.0800053833959524,8,0.4066586,nrldpc,lmmse2d,mmse,tdl
+stage_evolution,stage5_final,Stage 5: Final Enhanced,14,0,0,0.0767147017754529,8,0.3950111,nrldpc,lmmse2d,mmse,tdl
+stage_evolution,stage5_final,Stage 5: Final Enhanced,16,0,0,0.0733027680814089,8,0.434351,nrldpc,lmmse2d,mmse,tdl
+stage_evolution,stage5_final,Stage 5: Final Enhanced,18,0,0,0.0674475061330906,8,0.4503897,nrldpc,lmmse2d,mmse,tdl

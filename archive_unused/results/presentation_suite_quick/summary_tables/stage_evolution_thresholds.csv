@@ -1,0 +1,11 @@
+CaseKey,CaseLabel,TargetBER,RequiredSNR_dB,ReachedInSweep
+stage1_basic,Stage 1: Uncoded OFDM + Alamouti,0.01,3.64385618977472,1
+stage1_basic,Stage 1: Uncoded OFDM + Alamouti,0.001,8.12257768734385,1
+stage2_conv_hard,Stage 2: Conv + Hard,0.01,0.639962778511906,1
+stage2_conv_hard,Stage 2: Conv + Hard,0.001,4.01054235497601,1
+stage3_conv_soft,Stage 3: Conv + Soft,0.01,0.308563981100142,1
+stage3_conv_soft,Stage 3: Conv + Soft,0.001,1.49185864355508,1
+stage4_full_chain,Stage 4: Full Receiver Chain,0.01,-1.76299103436227,1
+stage4_full_chain,Stage 4: Full Receiver Chain,0.001,-1.58669193092604,1
+stage5_final,Stage 5: Final Enhanced,0.01,-3.81636621413122,1
+stage5_final,Stage 5: Final Enhanced,0.001,-3.6347295927181,1

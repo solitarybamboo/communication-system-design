@@ -1,0 +1,7 @@
+VersionKey,Diagnostic,Status,ValueNumeric,ValueText,Notes
+current_workspace,channel_toolbox_mode,PASS,1,5G Toolbox channel path: 1,1 means nrTDLChannel is active; 0 means static tapped fallback channel.
+current_workspace,formal_max_frames,PASS,24,Formal audit uses maxFrames=24.,Configured through the audit wrapper for reproducible runtime.
+current_workspace,ldpc_loopback_bit_errors,PASS,0,Bit errors: 0,Loopback decode is error-free with strong synthetic LLRs.
+current_workspace,ldpc_loopback_block_error,PASS,0,Block error flag: 0,Loopback decode is error-free with strong synthetic LLRs.
+current_workspace,ldpc_toolbox_mode,PASS,1,5G Toolbox LDPC path: 1,1 means the true NR LDPC chain is active; 0 means fallback mode.
+current_workspace,smoke_max_frames,PASS,12,Smoke audit uses maxFrames=12.,Short run used to detect BER ~= 0.5 failures quickly.

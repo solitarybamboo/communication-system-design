@@ -3,12 +3,19 @@ timestamp = string(datetime("now", "Format", "yyyy-MM-dd HH:mm:ss"));
 line = sprintf("[%s] %s", char(timestamp), char(string(message)));
 fprintf("%s\n", line);
 
-if nargin < 1 || isempty(logFilePath)
+if nargin < 1
     return;
 end
 
+logFilePath = string(logFilePath);
+if isempty(logFilePath) || all(strlength(logFilePath) == 0)
+    return;
+end
+
+logFilePath = char(logFilePath);
+
 [parentDir, ~, ~] = fileparts(logFilePath);
-if ~isempty(parentDir) && ~exist(parentDir, "dir")
+if ~isempty(parentDir) && strlength(string(parentDir)) > 0 && ~exist(parentDir, "dir")
     mkdir(parentDir);
 end
 
